@@ -74,3 +74,1374 @@
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليلك | منصة علوم المكتبات والمعلومات</title>
+  <meta name="description" content="دليلك منصة معرفية ثنائية اللغة لطلاب والباحثين والمهنيين في علوم المكتبات والمعلومات: مكتبة وقواعد بيانات وأدوات مهنية ودليل للطلاب.">
+  <meta name="keywords" content="دليلك, علوم المكتبات, قواعد البيانات, الأدوات المهنية, دليل الطلاب, الفرص, منصة معرفية">
+  <meta name="author" content="منة الله محمد فاوي">
+  <meta name="theme-color" content="#17324D">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F9F8F2;
+      --navy: #17324D;
+      --navy-deep: #0F2438;
+      --teal: #168C8C;
+      --teal-text: #0F6B6B;
+      --ink: #1D2B38;
+      --muted: #4A5C6D;
+      --mist: #EEF1F4;
+      --chip: #E7EAED;
+      --input: #F8F7F2;
+      --line: #E7E3D8;
+      --card-line: #EDEAE1;
+      --head: "Almarai", "Segoe UI", Tahoma, sans-serif;
+      --body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    [hidden] { display: none !important; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--head);
+      color: var(--navy);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    h1 { font-size: 44px; font-weight: 800; }
+    h2 { font-size: 32px; font-weight: 800; }
+    h3 { font-size: 18px; font-weight: 700; }
+    h4 { font-size: 17px; font-weight: 700; }
+    h5 { font-size: 17px; font-weight: 700; }
+    h6 { font-size: 14px; font-weight: 700; }
+
+    p { margin: 0; }
+
+    a { color: var(--teal-text); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus, button:focus, input:focus, select:focus {
+      outline: 3px solid var(--teal);
+      outline-offset: 2px;
+    }
+
+    main { flex: 1 0 auto; }
+
+    .container { max-width: 1070px; margin: 0 auto; padding: 0 24px; }
+    .center { text-align: center; }
+    .start { text-align: right; }
+    .end { text-align: left; }
+
+    .skip {
+      position: absolute;
+      right: -9999px;
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      z-index: 99;
+    }
+    .skip:focus { right: 16px; top: 14px; }
+
+    /* ---------- header ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      max-width: 1070px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; color: inherit; }
+    .brand:hover { text-decoration: none; }
+
+    .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      font-family: var(--head);
+      font-weight: 800;
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+      line-height: 1;
+      padding-bottom: 2px;
+    }
+
+    .brand-name {
+      font-family: var(--head);
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .brand-tag { font-size: 11px; color: #7A8794; line-height: 1.4; }
+
+    .nav { display: flex; align-items: center; gap: 2px; flex: 1; }
+
+    .nav a {
+      font-size: 14.5px;
+      color: var(--ink);
+      padding: 7px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .nav a:hover { background: var(--mist); text-decoration: none; }
+    .nav a[aria-current="page"] { color: var(--teal); font-weight: 700; }
+
+    .lang-btn {
+      margin-inline-start: auto;
+      background: var(--navy);
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 20px;
+      font-family: var(--head);
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    /* ---------- hero ---------- */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(to left, #106065 0%, #124F5E 46%, #153F54 100%);
+      color: #fff;
+      padding: 66px 0 74px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 330px;
+      height: 330px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.075);
+      left: -95px;
+      top: 12px;
+      pointer-events: none;
+    }
+
+    .hero .container { position: relative; z-index: 1; }
+
+    .badge {
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      padding: 5px 16px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    .hero h1 { color: #fff; margin: 16px 0 14px; }
+
+    .hero .lead {
+      font-size: 17px;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 840px;
+    }
+    .hero .lead strong { color: #fff; }
+    .hero .lead small { color: rgba(255, 255, 255, 0.62); }
+
+    .hero-actions { display: flex; gap: 14px; margin-top: 26px; flex-wrap: wrap; }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 28px;
+      font-family: var(--head);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .btn:hover { text-decoration: none; }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-primary:hover { background: #137A7A; }
+    .btn-ghost { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.55); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.08); }
+    .btn-outline { background: #fff; color: var(--navy); border: 1px solid var(--navy); }
+
+    /* ---------- sections ---------- */
+    .section { padding: 54px 0; }
+    .section-mist { background: var(--mist); }
+    section[id] { scroll-margin-top: 84px; }
+
+    .page-head { margin-bottom: 24px; }
+    .page-sub { color: var(--muted); font-size: 15.5px; margin-top: 6px; }
+
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .grid-side { display: grid; grid-template-columns: minmax(0, 1fr) 282px; gap: 22px; align-items: start; }
+    .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+
+    .count { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--card-line);
+      border-radius: 12px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 1px 2px rgba(23, 50, 77, 0.04);
+    }
+
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .chip {
+      background: var(--chip);
+      color: var(--muted);
+      font-size: 11.5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .chip.teal { background: #E3EDED; color: var(--teal-text); }
+
+    .card h3 { text-align: center; }
+    .card .author { color: var(--teal-text); font-size: 13.5px; text-align: center; }
+    .card .desc { color: var(--muted); font-size: 14px; text-align: center; line-height: 1.9; }
+    .card .meta { color: #8A96A3; font-size: 12px; text-align: center; }
+
+    .card-btn {
+      margin-top: auto;
+      align-self: center;
+      background: var(--mist);
+      color: var(--navy);
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 22px;
+      font-family: var(--head);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .card-btn:hover { background: #E1E7EB; }
+
+    .card h3 a { color: inherit; text-decoration: none; }
+    .card h3 a:hover, .card h3 a:focus { color: var(--teal-text); text-decoration: underline; }
+
+    .back-link {
+      display: inline-block; margin-bottom: 14px; color: var(--navy);
+      font-family: var(--head); font-size: 13.5px; font-weight: 700;
+      text-decoration: none; border-bottom: 2px solid var(--teal);
+    }
+    .detail-wrap { max-width: 780px; margin: 0 auto; }
+    .detail-card { gap: 12px; }
+    .detail-card h2 { text-align: start; margin: 2px 0 0; }
+    .detail-card .author, .detail-card .desc { text-align: start; }
+    .detail-card .desc { font-size: 15px; }
+    .detail-rows {
+      display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px;
+      margin: 4px 0; padding: 14px 16px; background: var(--input);
+      border: 1px solid var(--line); border-radius: 10px;
+    }
+    .detail-rows dt { color: var(--navy); font-family: var(--head); font-size: 13px; font-weight: 700; }
+    .detail-rows dd { margin: 0; color: var(--muted); font-size: 13.5px; }
+    .detail-link { font-size: 14px; color: var(--navy); margin: 0; }
+    .detail-link a { color: var(--teal-text); font-weight: 700; word-break: break-all; }
+    .detail-note { color: #8A96A3; font-size: 12.5px; margin: 0; }
+    .empty-card { grid-column: 1 / -1; align-items: center; }
+    .detail-en-title { text-align: start; font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+    #detail-en-rows { direction: ltr; text-align: left; background: #FBFBF8; }
+    #detail-en-rows dt { color: var(--navy); font-family: var(--body); }
+    #detail-en-rows dd { color: var(--muted); }
+    @media (max-width: 620px) {
+      .detail-rows { grid-template-columns: 1fr; gap: 2px 0; }
+      .detail-rows dd { margin-bottom: 8px; }
+    }
+
+    .panel {
+      background: #fff;
+      border: 1px solid var(--card-line);
+      border-radius: 12px;
+      padding: 20px 18px;
+    }
+
+    .field { display: grid; gap: 6px; margin-bottom: 14px; min-width: 0; }
+    .field label { font-family: var(--head); font-size: 13px; font-weight: 700; color: var(--navy); }
+
+    .field input[type="text"], .field select {
+      width: 100%;
+      max-width: 100%;
+      background: var(--input);
+      border: 1px solid #E4E0D5;
+      border-radius: 10px;
+      height: 46px;
+      padding: 0 14px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .reset {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-family: var(--head);
+      font-size: 13px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .callout {
+      background: #E9EEF2;
+      border: 1px solid #DCE4EA;
+      border-radius: 12px;
+      padding: 22px 24px;
+    }
+    .callout p { color: var(--muted); font-size: 14.5px; margin-top: 8px; }
+
+    .plain, .steps { margin: 0; padding-inline-start: 20px; color: var(--muted); font-size: 14px; }
+    .plain li, .steps li { margin-bottom: 6px; }
+    .steps { line-height: 2; }
+
+    .table-wrap { overflow-x: auto; }
+
+    table { border-collapse: collapse; width: 100%; background: #fff; font-size: 14.5px; border: 1px solid var(--line); }
+    caption { text-align: right; padding: 0 0 10px; color: var(--muted); font-size: 13.5px; }
+    th, td { border: 1px solid var(--line); padding: 11px 14px; text-align: right; }
+    thead th { background: var(--navy); color: #fff; font-family: var(--head); font-weight: 600; }
+    tbody tr:nth-child(even) { background: var(--paper); }
+
+    .form-card { max-width: 760px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    fieldset.field { border: 0; padding: 0; margin: 0 0 16px; }
+    fieldset.field legend { font-family: var(--head); font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    fieldset.field label { font-family: var(--body); font-weight: 400; font-size: 14.5px; display: block; margin-bottom: 6px; color: var(--ink); }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .result { color: var(--teal-text); font-weight: 600; font-size: 14.5px; margin-top: 14px; }
+
+    dl { margin: 0; }
+    dt { font-family: var(--head); font-weight: 700; color: var(--navy); margin-top: 12px; }
+    dd { margin: 4px 0 0; padding-inline-start: 16px; color: var(--muted); font-size: 14.5px; }
+
+    .map-box {
+      background: #fff;
+      border: 1px solid var(--card-line);
+      border-radius: 12px;
+      padding: 18px;
+      display: grid;
+      place-items: center;
+      margin-top: 18px;
+    }
+    .map-img { max-width: 100%; height: auto; display: block; }
+
+    .note { color: var(--muted); font-size: 13.5px; margin-top: 14px; }
+
+    /* ---------- footer ---------- */
+    .site-footer { background: var(--navy-deep); color: #fff; padding: 46px 0 34px; }
+    .site-footer h6 { color: #fff; font-family: var(--head); font-weight: 800; font-size: 20px; }
+    .foot-tag { color: rgba(255, 255, 255, 0.72); font-size: 13px; margin-top: 4px; }
+    .foot-nav { display: flex; gap: 26px; flex-wrap: wrap; margin: 22px 0 14px; }
+    .foot-nav a { color: rgba(255, 255, 255, 0.9); font-size: 13.5px; }
+    .foot-note { color: rgba(255, 255, 255, 0.55); font-size: 12.5px; }
+
+    @media (max-width: 1100px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-side { grid-template-columns: minmax(0, 1fr); }
+      .three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 860px) {
+      .header-inner { height: auto; flex-wrap: wrap; gap: 8px; padding: 10px 18px; }
+      .nav { order: 3; flex-basis: 100%; overflow-x: auto; padding-bottom: 4px; }
+      .lang-btn { margin-inline-start: auto; }
+      h1 { font-size: 29px; }
+      h2 { font-size: 25px; }
+      .hero { padding: 42px 0 48px; }
+      .hero::after { width: 240px; height: 240px; left: -110px; top: 10px; }
+      .hero .lead { font-size: 15.5px; }
+      .section { padding: 38px 0; }
+      .grid, .three, .form-grid { grid-template-columns: minmax(0, 1fr); }
+      .foot-nav { gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main" accesskey="0" title="تخطي إلى المحتوى الرئيسي" tabindex="0">تخطي إلى المحتوى</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" title="دليلك، الصفحة الرئيسية">
+        <span class="logo" aria-hidden="true">د</span>
+        <span>
+          <span class="brand-name">دليلك</span>
+          <span class="brand-tag">دليلك في علوم المعلومات</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="التنقل الرئيسي">
+        <a href="#home" accesskey="1" tabindex="1" title="الصفحة الرئيسية لمنصة دليلك">الرئيسية</a>
+        <a href="#library" accesskey="2" tabindex="2" title="الانتقال إلى المكتبة المعرفية">المكتبة</a>
+        <a href="#databases" accesskey="3" tabindex="3" title="الانتقال إلى دليل قواعد البيانات">قواعد البيانات</a>
+        <a href="#tools" accesskey="4" tabindex="4" title="الانتقال إلى الأدوات المهنية">الأدوات المهنية</a>
+        <a href="#student" accesskey="5" tabindex="5" title="الانتقال إلى دليل الطلاب">دليل الطلاب</a>
+        <a href="#opportunities" accesskey="6" tabindex="6" title="الانتقال إلى الفرص والتدريب">الفرص</a>
+        <a href="#join" accesskey="7" tabindex="7" title="الانتقال إلى نموذج العضوية">العضوية</a>
+        <a href="#about" accesskey="8" tabindex="8" title="الانتقال إلى تعريف بالمنصة">عن المنصة</a>
+      </nav>
+
+      <button class="lang-btn" type="button" title="التبديل إلى النسخة الإنجليزية">English</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="container">
+        <p class="badge">منصة معرفية ثنائية اللغة</p>
+        <h1 class="start">منصتك المعرفية في علوم المكتبات والمعلومات</h1>
+        <p class="lead">
+          دليل متكامل يجمع الموارد والمناهج والممارسات المهنية، <strong>بالعربية والإنجليزية</strong>،
+          لطلاب وباحثي ومهنيي المعلومات. المحتوى <u>مراجَع قبل النشر</u>، ومعه <i>مسرد للمصطلحات</i> في كل صفحة،
+          والنموذج الورقي القديم <s>أُوقف</s> بعد التحول للخطة الإلكترونية.
+          <small>(آخر تحديث للبيانات: ديسمبر ٢٠٢٦)</small>
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#library" title="تصفح المكتبة المعرفية">تصفح المكتبة</a>
+          <a class="btn btn-ghost" href="#student" title="دليل الطلاب وخطة المقررات">دليل الطلاب</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-mist" id="audiences">
+      <div class="container">
+        <div class="page-head">
+          <h2 class="start">الجمهور المستهدف</h2>
+          <p class="page-sub">ثلاثة مسارات، ومحتوى منظم واحد يخدم كلًّا منها.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h3>للطلاب</h3>
+            <p class="desc">خطة دراسية على أربع سنوات، ومراجع لكل مقرر، ومسرد للمصطلحات قبل الامتحان.</p>
+          </article>
+          <article class="card">
+            <h3>للباحثين</h3>
+            <p class="desc">قواعد بيانات ومستودعات رقمية، وأدوات إدارة مراجع تولّد الاستشهادات تلقائيًا.</p>
+          </article>
+          <article class="card">
+            <h3>للمهنيين</h3>
+            <p class="desc">معايير الفهرسة والتصنيف، ونماذج جاهزة، ومؤشرات قياس لخدمات المكتبة.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="library">
+      <div class="container">
+        <div class="page-head">
+          <h2 class="start">المكتبة المعرفية</h2>
+          <p class="page-sub">دليل موارد في علوم المكتبات والمعلومات. ابحث، رشّح، وافتح تفاصيل كل مورد.</p>
+        </div>
+
+        <div class="grid-side">
+          <div>
+            <p class="count" id="library-count">…</p>
+            <div class="grid" id="library-grid"></div>
+          </div>
+
+          <aside class="panel" aria-label="تصفية نتائج المكتبة">
+            <h4 class="start">تصفية المكتبة</h4>
+            <div class="field">
+              <label for="lib-search">ابحث في العنوان أو المؤلف أو الوصف</label>
+              <input type="text" id="lib-search" name="lib-search" tabindex="9" placeholder="اكتب كلمة للبحث...">
+            </div>
+            <div class="field">
+              <label for="lib-type">التصنيف</label>
+              <select id="lib-type" name="lib-type" tabindex="10">
+                <option>كل التصنيفات</option>
+                <option>كتب ومراجع</option>
+                <option>دوريات أكاديمية</option>
+                <option>مصادر مفتوحة</option>
+              </select>
+            </div>
+            <button class="reset" type="reset">إعادة ضبط</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-mist" id="databases">
+      <div class="container">
+        <div class="page-head">
+          <h2 class="start">دليل قواعد البيانات البحثية</h2>
+          <p class="page-sub">منصات اكتشاف أكاديمية مهمة لطلاب وباحثي المعلومات، كل مدخل موثق بتاريخ تحقق.</p>
+        </div>
+        <p class="count" id="databases-count">…</p>
+        <div class="grid" id="databases-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="tools">
+      <div class="container">
+        <div class="page-head">
+          <h2 class="start">دليل الأدوات المهنية</h2>
+          <p class="page-sub">أدوات عملية لطلاب وباحثي ومهنيي المعلومات، بأنواع ووصول ونماذج استخدام.</p>
+        </div>
+        <p class="count" id="tools-count">…</p>
+        <div class="grid" id="tools-grid"></div>
+
+        <div class="panel" style="margin-top: 22px;">
+          <div class="three">
+            <div>
+              <h4 class="start">قواعد البيانات المتخصصة</h4>
+              <ul class="plain">
+                <li>قواعد بيانات عربية في علوم المكتبات والمعلومات.</li>
+                <li>قواعد أجنبية للاستشهادات المرجعية.</li>
+                <li>فهارس موحدة للبحث في مقتنيات المكتبات.</li>
+                <li>مستودعات رقمية للرسائل العلمية.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="start">خطوات البحث في المصادر</h4>
+              <ol type="A" class="steps">
+                <li>حدّد موضوع البحث وصياغته في سؤال واحد.</li>
+                <li>اختر الكلمات المفتاحية العربية والإنجليزية.</li>
+                <li>ابدأ بالمكتبة المعرفية ثم قواعد البيانات.</li>
+              </ol>
+            </div>
+            <div>
+              <h4 class="start">أولويات الفهرسة عند الإضافة</h4>
+              <ol type="I" class="steps">
+                <li>المصادر العربية المتخصصة.</li>
+                <li>المراجع الأجنبية الأساسية.</li>
+                <li>المصادر العامة والمفتوحة.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-mist" id="map">
+      <div class="container">
+        <h5 class="center">خريطة المنصة</h5>
+        <p class="page-sub center">اضغط على ركن المكتبة أو على دائرة قواعد البيانات في الخريطة للانتقال إلى القسم.</p>
+        <div class="map-box">
+          <img class="map-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MjAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgNjIwIDMwMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLYrtix2YrYt9ipINmF2YbYtdipINiv2YTZitmE2YMiPgogIDxyZWN0IHdpZHRoPSI2MjAiIGhlaWdodD0iMzAwIiBmaWxsPSIjRjhGN0YyIiBzdHJva2U9IiNEOUUwRTYiLz4KICA8cmVjdCB4PSIyMCIgeT0iNjAiIHdpZHRoPSIyNDAiIGhlaWdodD0iMTkwIiByeD0iNiIgZmlsbD0iI0RDRTZFQyIgc3Ryb2tlPSIjMTY4QzhDIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSIxNDAiIHk9IjE1MCIgZm9udC1mYW1pbHk9Ik5vdG8gS3VmaSBBcmFiaWMiIGZvbnQtc2l6ZT0iMTkiIGZpbGw9IiMxNzMyNEQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPtix2YPZhiDYp9mE2YXZg9iq2KjYqTwvdGV4dD4KICA8dGV4dCB4PSIxNDAiIHk9IjE3NiIgZm9udC1mYW1pbHk9Ik5vdG8gTmFza2ggQXJhYmljIiBmb250LXNpemU9IjE0IiBmaWxsPSIjNkI2QjZCIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7Zg9iq2Kgg2YjZhdix2KfYrNi5INmI2YXYtdin2K/YsSDZhdmB2KrZiNit2Kk8L3RleHQ+CiAgPGNpcmNsZSBjeD0iNDQwIiBjeT0iMTUwIiByPSI5NSIgZmlsbD0iI0RDRURFRCIgc3Ryb2tlPSIjMTczMjREIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSI0NDAiIHk9IjE0NSIgZm9udC1mYW1pbHk9Ik5vdG8gS3VmaSBBcmFiaWMiIGZvbnQtc2l6ZT0iMTkiIGZpbGw9IiMxNzMyNEQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPtmC2YjYp9i52K8g2KfZhNio2YrYp9mG2KfYqjwvdGV4dD4KICA8dGV4dCB4PSI0NDAiIHk9IjE3MiIgZm9udC1mYW1pbHk9Ik5vdG8gTmFza2ggQXJhYmljIiBmb250LXNpemU9IjE0IiBmaWxsPSIjNkI2QjZCIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7ZiNin2YTYo9iv2YjYp9iqINin2YTZhdmH2YbZitipPC90ZXh0PgogIDx0ZXh0IHg9IjMwMCIgeT0iMjg1IiBmb250LWZhbWlseT0iTm90byBOYXNraCBBcmFiaWMiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiM2QjZCNkIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPtmF2YYg2KPYudmE2Ykg2KfZhNi12YHYrdipOiDYp9mE2YXZg9iq2KjYqdiMINmC2YjYp9i52K8g2KfZhNio2YrYp9mG2KfYqtiMINiu2LHZiti32Kkg2KfZhNmF2YbYtdip2Iwg2KfZhNmF2YjYp9i52YrYr9iMINin2YTYudi22YjZitipPC90ZXh0Pgo8L3N2Zz4K" alt="خريطة مبسطة لمنصة دليلك بها ركن المكتبة وقسم قواعد البيانات والأدوات" usemap="#platformmap" width="620" height="300">
+          <map name="platformmap">
+            <area shape="rect" coords="20,60,260,250" href="#library" alt="ركن المكتبة المعرفية" title="ركن المكتبة المعرفية">
+            <area shape="circle" coords="440,150,95" href="#databases" alt="قسم قواعد البيانات والأدوات" title="قسم قواعد البيانات والأدوات">
+          </map>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="student">
+      <div class="container">
+        <div class="page-head">
+          <h2 class="start">دليل الطلاب</h2>
+          <p class="page-sub">خطة دراسية على أربع سنوات، وكل مقرر جاهز بمحتواه لجامعتك.</p>
+        </div>
+
+        <div class="callout">
+          <h4 class="start">مسوّدة إرشادية، بانتظار اللائحة الرسمية</h4>
+          <p>لم تُعتمد أسماء المقررات أو تسلسلها من أي جامعة. كل ما تراه هنا مواضع محفوظة قابلة للتعديل حتى تتوفر اللائحة الرسمية.</p>
+        </div>
+
+        <h4 class="start" style="margin: 26px 0 12px;">مواعيد الجلسات التدريبية</h4>
+        <div class="table-wrap">
+          <table border="1" width="100%" summary="جدول يوضح أيام الجلسات التدريبية ومواعيدها ونوع الجلسة في منصة دليلك">
+            <caption>جدول الجلسات الأسبوعية</caption>
+            <thead>
+              <tr>
+                <th scope="col">اليوم</th>
+                <th scope="col">من</th>
+                <th scope="col">إلى</th>
+                <th scope="col">الجلسة</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>السبت</td><td>١٠ صباحًا</td><td>١٢ ظهرًا</td><td>البحث في قواعد البيانات</td></tr>
+              <tr><td>الأحد</td><td>١٠ صباحًا</td><td>١٢ ظهرًا</td><td>الفهرسة والتصنيف</td></tr>
+              <tr><td>الاثنين</td><td>١ مساءً</td><td>٣ عصرًا</td><td>إدارة المراجع</td></tr>
+              <tr><td>الثلاثاء</td><td>١ مساءً</td><td>٣ عصرًا</td><td>الاستشهاد المرجعي</td></tr>
+              <tr><td>الأربعاء</td><td>١٠ صباحًا</td><td>١٢ ظهرًا</td><td>مصادر مفتوحة</td></tr>
+              <tr><td>الخميس</td><td>١٠ صباحًا</td><td>١٢ ظهرًا</td><td>جلسة أسئلة</td></tr>
+              <tr><td>الجمعة</td><td colspan="3">مغلق</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-mist" id="opportunities">
+      <div class="container">
+        <div class="page-head">
+          <h2 class="start">الفرص والتدريب</h2>
+          <p class="page-sub">فرص تدريبية ومهنية في علوم المكتبات والمعلومات، تُعرض كل فرصة في بطاقة تُفتح على صفحة تفاصيل خاصة بها.</p>
+        </div>
+        <p class="count" id="opps-count">لا توجد فرص معروضة</p>
+        <div class="grid" id="opps-grid">
+          <article class="card empty-card">
+            <h3>لا توجد نتائج مطابقة.</h3>
+            <p class="desc">لم تُنشر أي فرصة على المنصة حتى الآن.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-mist" id="join">
+      <div class="container">
+        <div class="page-head">
+          <h2 class="start">طلب عضوية</h2>
+          <p class="page-sub">سجّل بياناتك، وسيظهر لك رقم العضوية على الشاشة. النموذج تعليمي ولا يرسل بيانات إلى أي خادم.</p>
+        </div>
+
+        <form class="panel form-card" action="#" method="post">
+          <div class="form-grid">
+            <div class="field">
+              <label for="fullname">الاسم بالكامل</label>
+              <input type="text" id="fullname" name="fullname" tabindex="11" placeholder="اكتب الاسم كما في البطاقة" required>
+            </div>
+            <div class="field">
+              <label for="email">البريد الإلكتروني</label>
+              <input type="text" id="email" name="email" tabindex="12" placeholder="example@mail.com" required>
+            </div>
+          </div>
+
+          <fieldset class="field">
+            <legend>نوع العضوية</legend>
+            <label><input type="radio" name="plan" value="student" checked> عضوية طالب</label>
+            <label><input type="radio" name="plan" value="researcher"> عضوية باحث</label>
+            <label><input type="radio" name="plan" value="pro"> عضوية مهني</label>
+          </fieldset>
+
+          <div class="actions">
+            <button class="btn btn-primary" type="button" onclick="confirmJoin()">تأكيد البيانات</button>
+            <input class="btn btn-outline" type="submit" value="إرسال الطلب">
+          </div>
+          <p class="result" id="result" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="page-head">
+          <h2 class="start">عن المنصة</h2>
+          <p class="page-sub">دليلك منصة معرفية تعليمية تجمع مصادر علوم المكتبات والمعلومات في مكان واحد.</p>
+        </div>
+
+        <div class="grid-side">
+          <div class="panel">
+            <h4 class="start">مسرد المصطلحات</h4>
+            <dl>
+              <dt>الفهرس</dt>
+              <dd>قائمة منظمة بمقتنيات المكتبة، تُبيّن مكان كل مصدر وبياناته.</dd>
+              <dt>قاعدة البيانات</dt>
+              <dd>مجموعة مصادر إلكترونية منظمة، تُبحث بكلمات مفتاحية أو بحقول متخصصة.</dd>
+              <dt>المستخلص</dt>
+              <dd>ملخص قصير للبحث في بدايته، يوضح الهدف والمنهج والنتائج.</dd>
+            </dl>
+            <p class="note">
+              تتبع المنصة معايير <abbr title="Web Content Accessibility Guidelines">WCAG</abbr> في التصميم،
+              وتوصيات <abbr title="International Federation of Library Associations and Institutions">IFLA</abbr> في خدمات المكتبات،
+              ونظام <abbr title="Digital Object Identifier">DOI</abbr> في تعريف المصادر الرقمية.
+            </p>
+            <p class="note"><font face="Almarai" size="2" color="#0F6B6B">الملفات النصية متاحة بترميز UTF-8، وكل صفحة تحمل تاريخ آخر مراجعة.</font></p>
+          </div>
+
+          <aside class="panel">
+            <h6 class="end">آخر تحديث للمحتوى</h6>
+            <p class="note" style="margin-top: 6px;">ديسمبر ٢٠٢٦. النماذج والجداول في هذه الصفحة للعرض التعليمي فقط.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="detail" hidden>
+      <div class="container">
+        <div class="detail-wrap">
+          <a class="back-link" id="detail-back" href="#library" title="الرجوع إلى قائمة الموارد">رجوع إلى القائمة</a>
+          <article class="card detail-card">
+            <div class="chips" id="detail-chips"></div>
+            <h2 class="start" id="detail-title"></h2>
+            <p class="author" id="detail-author"></p>
+            <p class="desc" id="detail-desc"></p>
+            <dl class="detail-rows" id="detail-rows"></dl>
+            <div id="detail-en-box" hidden>
+              <h3 class="detail-en-title">البيانات الأصلية بالإنجليزية</h3>
+              <dl class="detail-rows" id="detail-en-rows" dir="ltr"></dl>
+            </div>
+            <p class="detail-link" id="detail-link-box"><strong id="detail-link-label">رابط الوصول:</strong> <span id="detail-link"></span></p>
+            <p class="detail-note" id="detail-note" hidden>لم يتضمّن الموقع الأصلي رابطًا لهذا المورد، والبيانات المعروضة هي كل ما ورد فيه.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <h6 class="start">دليلك</h6>
+      <p class="foot-tag">معرفة المعلومات، بلغتين.</p>
+      <nav class="foot-nav" aria-label="روابط التذييل">
+        <a href="#home" title="الصفحة الرئيسية">الرئيسية</a>
+        <a href="#library" title="المكتبة المعرفية">المكتبة</a>
+        <a href="#databases" title="دليل قواعد البيانات">قواعد البيانات</a>
+        <a href="#tools" title="الأدوات المهنية">الأدوات المهنية</a>
+        <a href="#student" title="دليل الطلاب">دليل الطلاب</a>
+        <a href="#opportunities" title="الفرص والتدريب">الفرص</a>
+        <a href="#join" title="طلب عضوية">العضوية</a>
+        <a href="#about" title="عن المنصة">عن المنصة</a>
+      </nav>
+      <p class="foot-note">المحتوى العلمي مرجعي وثنائي اللغة، وأُضيف تاريخ التحقق لكل مورد. الموقع نموذج تعليمي لمقرر تصميم نظم المكتبات، قسم دراسات المعلومات، كلية الآداب، جامعة عين شمس.</p>
+    </div>
+  </footer>
+
+  <script>
+    // كل تبويب يفتح صفحته المستقلة: يُخفي بقية الأقسام ويُظهر القسم المطلوب
+    var ROUTES = {
+      home: ['home', 'audiences'],
+      library: ['library'],
+      databases: ['databases'],
+      tools: ['tools', 'map'],
+      student: ['student'],
+      opportunities: ['opportunities'],
+      join: ['join'],
+      about: ['about'],
+      detail: ['detail']
+    };
+
+    var SECTIONS = {
+      library: 'المكتبة المعرفية',
+      databases: 'دليل قواعد البيانات',
+      tools: 'دليل الأدوات المهنية',
+      opportunities: 'الفرص والتدريب'
+    };
+
+    // ── بيانات المنصة: ٢٣ موردًا و٩ قواعد بيانات و١٥ أداة، منقولة من تطبيق دليلك ──
+    var DATA = {
+      resources: [
+      { id: 'r-halawah', type: 'book', access: 'restricted', language: 'ar', date: '2010', verified: '2026-11-01',
+        title: 'مقدمة في علم المكتبات', titleEn: 'Introduction to Library Science',
+        author: 'عبد الوهاب محمد مصطفى حلوة', authorEn: 'Abdel Wahab M. Halawah', subject: 'أسس التخصص', subjectEn: 'Foundations of LIS',
+        desc: 'كتاب تمهيدي في مفاهيم علم المكتبات والمعلومات ومجالاته المهنية.',
+        descEn: 'Introductory text on library and information science concepts and the profession.',
+        url: 'https://www.neelwafurat.com/' },
+      { id: 'r-fayeed', type: 'book', access: 'restricted', language: 'ar', date: '2004', verified: '2026-11-01',
+        title: 'مكتبات ومراكز المعلومات', titleEn: 'Libraries and Information Centres',
+        author: 'محمد عبد الحميد فايد', authorEn: 'Mohamed Abdel Hamid Fayed', subject: 'تنظيم المعلومات', subjectEn: 'Information Organisation',
+        desc: 'مرجع عربي معروف في تنظيم المعلومات وبناء المجموعات وإدارة مراكز المعلومات.',
+        descEn: 'Well-known Arabic reference on information organisation, collections, and information centre management.',
+        url: 'https://www.neelwafurat.com/' },
+      { id: 'r-shoman', type: 'book', access: 'free', language: 'ar', date: '2015', verified: '2026-11-05',
+        title: 'سلسلة عالم المكتبات والمعلومات — مؤسسة عبد المحسن القصيمي', titleEn: 'World of Libraries and Information series — Abdulmohsen Al-Qasim Foundation',
+        author: 'مؤسسة عبد المحسن القصيمي الخيرية', authorEn: 'Abdulmohsen Al-Qasim Charitable Foundation', subject: 'نظريات وتطبيقات', subjectEn: 'Theory and Practice',
+        desc: 'سلسلة كتب ترجمتها للمكتبات توثق نظريات وتطبيقات المكتبات والمعلومات.',
+        descEn: 'A translated book series documenting library and information theory and practice.',
+        url: 'https://www.alqasimifoundation.org.sa/' },
+      { id: 'r-mandeep', type: 'thesis', access: 'open', language: 'ar', date: '', verified: '2026-10-28',
+        title: 'أطروحات علم المعلومات في المستودعات العربية', titleEn: 'LIS theses in Arabic repositories',
+        author: 'مستودعات الجامعات العربية', authorEn: 'Arabic university repositories', subject: 'أبحاث التخصص', subjectEn: 'LIS Research',
+        desc: 'رسائل ماجستير ودكتوراه عربية في علم المعلومات عبر مستودعات الجامعات.',
+        descEn: 'Arabic master\'s and doctoral theses in information science via university repositories.',
+        url: 'https://repository.aau.ac.lbd/' },
+      { id: 'r-ndltd', type: 'thesis', access: 'open', language: 'en', date: '', verified: '2026-10-28',
+        title: 'اتحاد المكتبات الرقمية للرسائل الجامعية NDLTD', titleEn: 'Networked Digital Library of Theses and Dissertations (NDLTD)',
+        author: 'اتحاد NDLTD', authorEn: 'NDLTD Consortium', subject: 'أبحاث التخصص', subjectEn: 'LIS Research',
+        desc: 'اتحاد دولي لرسائل الماجستير والدكتوراه الإلكترونية مع محرك بحث موحد.',
+        descEn: 'International consortium of electronic theses and dissertations with a unified search.',
+        url: 'http://search.ndltd.org/' },
+      { id: 'r-lisrta', type: 'journal', access: 'open', language: 'ar', date: '2018', verified: '2026-10-30',
+        title: 'المجلة العربية لعلوم المعلومات والتكنولوجيا', titleEn: 'Arab Journal for Information Science and Technology',
+        author: 'المكتبة العربية', authorEn: 'Arab librarianship community', subject: 'دوريات التخصص', subjectEn: 'LIS Periodicals',
+        desc: 'دورية عربية محكمة في علوم المعلومات والتكنولوجيا المكتبية.',
+        descEn: 'Peer-reviewed Arabic journal on information science and library technology.',
+        url: 'https://www.arabiclibrarian.com/' },
+      { id: 'r-jasis', type: 'journal', access: 'institutional', language: 'en', date: '1950', verified: '2026-10-30',
+        title: 'مجلة الجمعية الأمريكية لعلوم المعلومات JASIST', titleEn: 'Journal of the Association for Information Science and Technology (JASIST)',
+        author: 'جمعية علوم المعلومات والتكنولوجيا ASIS&T', authorEn: 'ASIS&T', subject: 'دوريات التخصص', subjectEn: 'LIS Periodicals',
+        desc: 'دورية رائدة محكمة في علم المعلومات وسلوك الباحثين في المعلومات.',
+        descEn: 'Leading peer-reviewed journal in information science and human information behaviour.',
+        url: 'https://asistdl.onlinelibrary.wiley.com/' },
+      { id: 'r-lisbiblio', type: 'paper', access: 'open', language: 'ar', date: '2020', verified: '2026-10-30',
+        title: 'مدونة المكتبة العربية — مقالات ومقالات مهنية', titleEn: 'Arabic Librarian blog — professional essays',
+        author: 'مجتمع مهني عربي', authorEn: 'Arabic professional community', subject: 'ممارسات مهنية', subjectEn: 'Professional Practice',
+        desc: 'مقالات ومسودات مهنية بالعربية حول المكتبات والفهرسة والميتاداتا.',
+        descEn: 'Arabic essays and professional notes on libraries, cataloguing, and metadata.',
+        url: 'https://www.arabiclibrarian.com/' },
+      { id: 'r-ala', type: 'website', access: 'free', language: 'en', date: '', verified: '2026-10-30',
+        title: 'جمعية المكتبات الأمريكية — موقع وموارد', titleEn: 'American Library Association — website and resources',
+        author: 'جمعية المكتبات الأمريكية ALA', authorEn: 'American Library Association (ALA)', subject: 'مؤسسات المهنة', subjectEn: 'Professional Bodies',
+        desc: 'أكبر جمعية مهنية للمكتبات، تقدم معايير وتقارير وفرص تطوير مهني.',
+        descEn: 'The largest professional library association, offering standards, reports, and professional development.',
+        url: 'https://www.ala.org/' },
+      { id: 'r-ifla', type: 'website', access: 'free', language: 'en', date: '', verified: '2026-10-30',
+        title: 'الاتحاد الدولي لجمعيات ومؤسسات المكتبات IFLA', titleEn: 'International Federation of Library Associations (IFLA)',
+        author: 'الإفلا IFLA', authorEn: 'IFLA', subject: 'مؤسسات المهنة', subjectEn: 'Professional Bodies',
+        desc: 'المنظمة الدولية للمكتبات، تصدر معايير دولية ومبادئ وأدلة مهنية.',
+        descEn: 'The global voice of the library field, publishing international standards, principles, and guidelines.',
+        url: 'https://www.ifla.org/' },
+      { id: 'r-lislinks', type: 'website', access: 'free', language: 'en', date: '', verified: '2026-10-30',
+        title: 'موقع Library and Information Science Access — بوابة موارد', titleEn: 'Library and Information Science Access — resource portal',
+        author: 'مجتمع LIS', authorEn: 'LIS community', subject: 'بوابات ومجتمعات', subjectEn: 'Portals and Communities',
+        desc: 'بوابة موارد جامعة تجمع روابط لبرامج ومجلات وأدوات التخصص.',
+        descEn: 'A comprehensive portal collecting links to LIS programmes, journals, and tools.',
+        url: 'https://lislinks.com/' },
+      { id: 'r-scopus', type: 'database', access: 'institutional', language: 'en', date: '2004', verified: '2026-10-30',
+        title: 'قاعدة بيانات سكوبس Scopus', titleEn: 'Scopus database',
+        author: 'إلزفير Elsevier', authorEn: 'Elsevier', subject: 'فهرسة الاستشهاد', subjectEn: 'Citation Indexing',
+        desc: 'قاعدة بيانات استشهادية واسعة للأبحاث، تحتوي ملفات مؤلفين ومؤشرات تأثير.',
+        descEn: 'A broad citation database for research with author profiles and impact metrics.',
+        url: 'https://www.scopus.com/' },
+      { id: 'r-wos', type: 'database', access: 'institutional', language: 'en', date: '1964', verified: '2026-10-30',
+        title: 'قاعدة بيانات Web of Science', titleEn: 'Web of Science',
+        author: 'كلاريفيت Clarivate', authorEn: 'Clarivate', subject: 'فهرسة الاستشهاد', subjectEn: 'Citation Indexing',
+        desc: 'قاعدة بيانات استشهادية متعددة التخصصات مع تقارير استشهاد للمجلات.',
+        descEn: 'A multidisciplinary citation database with journal citation reports.',
+        url: 'https://www.webofscience.com/' },
+      { id: 'r-doaj', type: 'database', access: 'open', language: 'en', date: '2003', verified: '2026-10-30',
+        title: 'دليل المجلات مفتوحة الوصول DOAJ', titleEn: 'Directory of Open Access Journals (DOAJ)',
+        author: 'منظمة DOAJ', authorEn: 'DOAJ', subject: 'الوصول المفتوح', subjectEn: 'Open Access',
+        desc: 'دليل مستقل للمجلات العلمية مفتوحة الوصول، ويشمل مجلات علم المعلومات.',
+        descEn: 'An independent directory of open-access scholarly journals, including LIS titles.',
+        url: 'https://doaj.org/' },
+      { id: 'r-erudit', type: 'repository', access: 'open', language: 'en', date: '', verified: '2026-10-30',
+        title: 'منصة إريودي — مستودع كندي للعلوم الإنسانية', titleEn: 'Érudit — Canadian humanities repository',
+        author: 'اتحاد إريودي', authorEn: 'Érudit consortium', subject: 'مستودعات أكاديمية', subjectEn: 'Academic Repositories',
+        desc: 'منصة كندية تجمع مجلات ومستودعات في العلوم الإنسانية والاجتماعية.',
+        descEn: 'A Canadian platform aggregating journals and repositories in humanities and social sciences.',
+        url: 'https://www.erudit.org/en/' },
+      { id: 'r-core', type: 'repository', access: 'open', language: 'en', date: '2014', verified: '2026-10-30',
+        title: 'منصة CORE — أكبر مجمّع لأبحاث الوصول المفتوح', titleEn: 'CORE — the largest open access research aggregator',
+        author: 'مشروع CORE', authorEn: 'CORE project', subject: 'الوصول المفتوح', subjectEn: 'Open Access',
+        desc: 'مجمّع أكبر للأبحاث مفتوحة الوصول من المستودعات والمجلات حول العالم.',
+        descEn: 'The world\'s largest aggregator of open-access research papers from repositories and journals.',
+        url: 'https://core.ac.uk/' },
+      { id: 'r-youtube-marc', type: 'video', access: 'free', language: 'en', date: '', verified: '2026-10-30',
+        title: 'قناة تعليمية لشرح المارك MARC21', titleEn: 'Educational channel explaining MARC21',
+        author: 'مدرّبون في الفهرسة', authorEn: 'Cataloguing trainers', subject: 'الفهرسة', subjectEn: 'Cataloguing',
+        desc: 'سلسلة فيديوهات تدريبية عن صيغة MARC21 وشرح حقولها ومجالاتها.',
+        descEn: 'A video training series on the MARC21 format and its fields.',
+        url: 'https://www.youtube.com/results?search_query=MARC21+cataloguing+tutorial' },
+      { id: 'r-zotero', type: 'tool', access: 'freemium', language: 'en', date: '2006', verified: '2026-10-30',
+        title: 'زوتيرو — أداة إدارة المراجع', titleEn: 'Zotero — reference management tool',
+        author: 'مشروع زوتيرو', authorEn: 'Zotero project', subject: 'إدارة المراجع', subjectEn: 'Reference Management',
+        desc: 'أداة مجانية مفتوحة المصدر لجمع المراجع وتنظيمها وتوثيقها تلقائيًا.',
+        descEn: 'A free, open-source tool to collect, organise, and automatically cite references.',
+        url: 'https://www.zotero.org/' },
+      { id: 'r-mendeley', type: 'tool', access: 'freemium', language: 'en', date: '2008', verified: '2026-10-30',
+        title: 'منديلي — منظم المراجع والأوراق', titleEn: 'Mendeley — reference and paper organiser',
+        author: 'إلزفير Elsevier', authorEn: 'Elsevier', subject: 'إدارة المراجع', subjectEn: 'Reference Management',
+        desc: 'أداة لإدارة المراجع ومشاركة الأوراق البحثية داخل مجموعات بحثية.',
+        descEn: 'A reference manager and academic paper sharing tool with research groups.',
+        url: 'https://www.mendeley.com/' },
+      { id: 'r-kooha', type: 'tool', access: 'free', language: 'en', date: '1999', verified: '2026-10-30',
+        title: 'كوها — نظام إدارة مكتبات مفتوح المصدر', titleEn: 'Koha — open-source library management system',
+        author: 'مجتمع كوها', authorEn: 'Koha community', subject: 'أنظمة المكتبات', subjectEn: 'Library Systems',
+        desc: 'نظام متكامل لإدارة المكتبات مفتوح المصدر، من الفهرسة إلى الإعارة.',
+        descEn: 'A full-featured open-source integrated library system, from cataloguing to circulation.',
+        url: 'https://koha-community.org/' },
+      { id: 'r-dspace', type: 'tool', access: 'free', language: 'en', date: '2002', verified: '2026-10-30',
+        title: 'دي سبيس — منصة المستودعات المؤسسية', titleEn: 'DSpace — institutional repository platform',
+        author: 'مجتمع DSpace', authorEn: 'DSpace community', subject: 'مستودعات رقمية', subjectEn: 'Digital Repositories',
+        desc: 'منصة مفتوحة المصدر لبناء المستودعات المؤسسية للأبحاث والرسائل.',
+        descEn: 'Open-source platform for building institutional repositories of research and theses.',
+        url: 'https://dspace.lyrasis.org/' },
+      { id: 'r-oclc-terms', type: 'terminology', access: 'free', language: 'en', date: '', verified: '2026-10-30',
+        title: 'مصطلحات OCLC للمكتبات — قاموس مصطلحات', titleEn: 'OCLC library terminology — glossary',
+        author: 'مؤسسة OCLC', authorEn: 'OCLC', subject: 'مصطلحات التخصص', subjectEn: 'LIS Terminology',
+        desc: 'قاموس مصطلحات إنجليزي للمكتبات والفهرسة والتصنيف مع التعريفات.',
+        descEn: 'An English glossary of library, cataloguing, and classification terms with definitions.',
+        url: 'https://www.oclc.org/bibformats/en/onlinecatalog.html' },
+      { id: 'r-lisglossary', type: 'terminology', access: 'freemium', language: 'ar', date: '', verified: '2026-10-30',
+        title: 'مسرد مصطلحات المكتبات — Reverso / Harwood', titleEn: 'Library glossary — Harwood / Reverso',
+        author: 'مصادر متعددة', authorEn: 'Multiple sources', subject: 'مصطلحات التخصص', subjectEn: 'LIS Terminology',
+        desc: 'مسرد عربي-إنجليزي لمصطلحات المكتبات والمعلومات مع المرادفات.',
+        descEn: 'An Arabic-English glossary of library and information terms with synonyms.',
+        url: 'https://dictionary.reverso.net/' }
+      ],
+      databases: [
+      { id: 'db-google-scholar', category: 'academic-search', access: 'free', verified: '2026-12-05',
+        name: 'جوجل سكولار', nameEn: 'Google Scholar',
+        purpose: 'محرك بحث يفهرس الأوراق والأطروحات والتقارير والكتب الأكاديمية عبر الناشرين والمستودعات.', purposeEn: 'A search engine indexing scholarly papers, theses, preprints, and books across publishers and repositories.',
+        coverage: 'تخصصات متعددة، من بينها علم المعلومات والمكتبات.', coverageEn: 'Multidisciplinary, including library and information science.',
+        materials: 'مقالات محكمة، أعمال مؤتمرات، أطروحات، مسودات، وقرضانات قضائية ومنهجيات.', materialsEn: 'Journal articles, conference papers, theses, preprints, and citations.',
+        features: 'بحث بالكلمات، تصفية بالسنة والمؤلف والمجلة، وسلسلة الاستشهادات.', featuresEn: 'Keyword search, year/author/journal filters, citation chaining.',
+        registration: 'لا يتطلب حسابًا للبحث؛ حساب جوجل يفعّل المكتبة الشخصية والتنبيهات.', registrationEn: 'No account needed to search; a Google account enables the personal library and alerts.',
+        fullText: 'يرشد إلى صفحات الناشر أو النسخ المجانية عند توفرها؛ قد تُقف خلف جدار بعض النسخ.', fullTextEn: 'Links to publisher pages or free copies where available; some versions remain paywalled.',
+        lisUse: 'نقطة انطلاق سريعة لتتبع الاستشهادات والعثور على نسخ مجانية من الأبحاث.', lisUseEn: 'A quick starting point for citation chasing and locating free copies of research.',
+        url: 'https://scholar.google.com/' },
+      { id: 'db-worldcat', category: 'library-catalogs', access: 'free', verified: '2026-12-05',
+        name: 'وورلد كات', nameEn: 'WorldCat',
+        purpose: 'فهرس جماعي موحد لمجموعات آلاف المكتبات حول العالم.', purposeEn: 'A unified catalogue of the collections of thousands of libraries worldwide.',
+        coverage: 'كل التخصصات، بمواد بأكثر من 470 لغة.', coverageEn: 'All subjects, in materials across 470+ languages.',
+        materials: 'كتب، دوريات، رسائل، مواد سمعية بصرية، وموارد رقمية.', materialsEn: 'Books, journals, theses, audiovisual materials, and digital resources.',
+        features: 'بحث بالعنوان أو المؤلف أو الرقم المعياري، وتحديد الموقع الجغرافي للمكتبات الحائزة.', featuresEn: 'Title/author/ISBN search, with geographic location of holding libraries.',
+        registration: 'بحث مجاني؛ إنشاء حساب مجاني يتيح إنشاء قوائم ومراجعات.', registrationEn: 'Searching is free; a free account allows creating lists and reviews.',
+        fullText: 'يؤشر على وجود المادة في مكتبة، ولا يقدم النص الكامل بحد ذاته.', fullTextEn: 'Indicates library holdings rather than providing full text itself.',
+        lisUse: 'مرجع أساسي لتحقيق الببليوجرافيا وتحديد مواقع النسخ.', lisUseEn: 'A core tool for bibliographic verification and locating copies.',
+        url: 'https://search.worldcat.org/' },
+      { id: 'db-lista', category: 'lis-databases', access: 'freemium', verified: '2026-12-05',
+        name: 'قاعدة LISTA لمكتبات المعلومات', nameEn: 'LISTA (Library, Information Science & Technology Abstracts)',
+        purpose: 'قاعدة بيانات متخصصة بالفهرسة والملخصات في علوم المعلومات والمكتبات.', purposeEn: 'A specialised abstracting and indexing database for library and information science.',
+        coverage: 'علم المكتبات، الفهرسة، إدارة المعلومات، وتقنية المكتبات.', coverageEn: 'Library science, cataloguing, information management, and library technology.',
+        materials: 'مقالات دوريات، أعمال مؤتمرات، تقارير، وأطروحات.', materialsEn: 'Journal articles, conference proceedings, reports, and theses.',
+        features: 'بحث متقدم وحقول محددة عبر واجهات EBSCO؛ تغطية فهرسية تمتد لعقود.', featuresEn: 'Advanced fielded search via EBSCO interfaces, with decades of indexed coverage.',
+        registration: 'النسخة المجانية عبر منصة «الشعلة» تقدم فهرسة وملخصات؛ الوصول الكامل عبر اشتراكات المؤسسات.', registrationEn: 'A free version (via the \'Flame\' platform) offers indexing and abstracts; full access is via institutional subscription.',
+        fullText: 'الملخصات متاحة على نطاق واسع؛ النصوص الكاملة حسب الاشتراك.', fullTextEn: 'Abstracts widely available; full texts depend on subscription.',
+        lisUse: 'المرجع الأساسي لمراجعة أدبيات التخصص بالإنجليزية.', lisUseEn: 'The core tool for reviewing English-language LIS literature.',
+        url: 'https://www.ebsco.com/products/research-databases/library-information-science-technology-abstracts' },
+      { id: 'db-doaj', category: 'open-access', access: 'open', verified: '2026-12-05',
+        name: 'دليل المجلات مفتوحة الوصول', nameEn: 'Directory of Open Access Journals (DOAJ)',
+        purpose: 'دليل مستقل للمجلات العلمية المحكمة مفتوحة الوصول.', purposeEn: 'An independent directory of quality-controlled open-access scholarly journals.',
+        coverage: 'كل التخصصات، وتشمل مجلات علم المعلومات.', coverageEn: 'All disciplines, including LIS journals.',
+        materials: 'مقالات مجلات محكمة مفتوحة الوصول بالكامل.', materialsEn: 'Fully open-access peer-reviewed journal articles.',
+        features: 'بحث بالمجلة أو المقال، وتصفية بالموضوع والترخيص واللغة.', featuresEn: 'Journal and article search with subject, licence, and language filters.',
+        registration: 'لا يتطلب تسجيلًا للبحث أو القراءة.', registrationEn: 'No registration needed to search or read.',
+        fullText: 'النص الكامل متاح مجانًا لكل الإدخالات.', fullTextEn: 'Full text is free for all indexed entries.',
+        lisUse: 'للعثور على مجلات مفتوحة موثوقة للنشر والقراءة في التخصص.', lisUseEn: 'For finding reliable open-access journals for reading and publishing in LIS.',
+        url: 'https://doaj.org/' },
+      { id: 'db-openalex', category: 'analytics', access: 'open', verified: '2026-12-05',
+        name: 'أوبن أليكس', nameEn: 'OpenAlex',
+        purpose: 'فهرس مفتوح للكيانات البحثية: أعمال، مؤلفون، مؤسسات، ومجلات.', purposeEn: 'An open index of research entities: works, authors, institutions, and journals.',
+        coverage: 'تخصصات متعددة مع بيانات وصفية غنية.', coverageEn: 'Multidisciplinary with rich metadata.',
+        materials: 'أعمال بحثية مع بياناتها الوصفية والاستشهادية.', materialsEn: 'Research works with their metadata and citation links.',
+        features: 'واجهة برمجية مجانية وبحث عبر الموقع، وتصفية حسب الكيان.', featuresEn: 'A free API plus website search, filterable by entity.',
+        registration: 'لا يتطلب تسجيلًا؛ المفتاح مطلوب للبريد للطلبات المكثفة فقط.', registrationEn: 'No registration; an email for API courtesy pooling is optional.',
+        fullText: 'يوفر وصفًا وروابط؛ النص الكامل حسب مصدر المادة.', fullTextEn: 'Provides metadata and links; full text depends on the source.',
+        lisUse: 'لتحليل البيانات الببليومترية واستكشاف شبكات الاستشهاد.', lisUseEn: 'For bibliometric analysis and exploring citation networks.',
+        url: 'https://openalex.org/' },
+      { id: 'db-crossref', category: 'data-platforms', access: 'open', verified: '2026-12-05',
+        name: 'كروس ريف', nameEn: 'Crossref',
+        purpose: 'وكالة تسجيل الرقم المعياري للأشياء DOI، تربط الأعمال البحثية ببياناتها الوصفية.', purposeEn: 'The DOI registration agency linking scholarly works to their metadata.',
+        coverage: 'كل التخصصات عبر الناشرين المشاركين.', coverageEn: 'All disciplines via participating publishers.',
+        materials: 'بيانات وصفية للمنشورات وعلاقات الاستشهاد.', materialsEn: 'Publication metadata and citation relations.',
+        features: 'بحث مجاني عبر واجهة برمجية وأداة استعلام البيانات الوصفية.', featuresEn: 'Free API and metadata query tool for lookups.',
+        registration: 'البحث والاستعلام المجاني؛ العضوية للناشرين فقط.', registrationEn: 'Free searching and querying; membership applies to publishers.',
+        fullText: 'لا يقدم نصوصًا؛ يوفر بيانات وصفية وروابط.', fullTextEn: 'Does not host texts; provides metadata and links.',
+        lisUse: 'للتحقق من معرفات DOI وتنظيف البيانات الببليوجرافية.', lisUseEn: 'For verifying DOIs and cleaning bibliographic data.',
+        url: 'https://www.crossref.org/' },
+      { id: 'db-core', category: 'repositories', access: 'freemium', verified: '2026-12-05',
+        name: 'كور CORE', nameEn: 'CORE',
+        purpose: 'أكبر مجمّع لأبحاث الوصول المفتوح من المستودعات والمجلات.', purposeEn: 'The largest aggregator of open-access research from repositories and journals.',
+        coverage: 'تخصصات متعددة، بمحتوى من مئات المستودعات.', coverageEn: 'Multidisciplinary, drawing from hundreds of repositories.',
+        materials: 'أوراق بحثية ورسائل مفتوحة الوصول.', materialsEn: 'Open-access papers and theses.',
+        features: 'بحث نصي كامل داخل المستندات، وواجهة برمجية وبيانات مجموعات.', featuresEn: 'Full-text search across documents, plus an API and dataset access.',
+        registration: 'الاستخدام الفردي مجاني؛ الخدمات المتقدمة للباحثين (API ومجموعات البيانات) عبر خطط مدفوعة.', registrationEn: 'Individual use is free; advanced researcher services (API, datasets) come via paid plans.',
+        fullText: 'يقدم النص الكامل للمواد مفتوحة الوصول.', fullTextEn: 'Provides full text for open-access materials.',
+        lisUse: 'لتنزيل نصوص كاملة مفتوحة من مستودعات متعددة من مكان واحد.', lisUseEn: 'For downloading open full texts from multiple repositories in one place.',
+        url: 'https://core.ac.uk/' },
+      { id: 'db-oatd', category: 'thesis-databases', access: 'open', verified: '2026-12-05',
+        name: 'أرشيف الأطروحات المفتوحة OATD', nameEn: 'Open Access Theses and Dissertations (OATD)',
+        purpose: 'محرك بحث لأطروحات الماجستير والدكتوراه من المستودعات المفتوحة.', purposeEn: 'A search engine for graduate theses and dissertations from open repositories.',
+        coverage: 'تخصصات متعددة، بمحتوى من مستودعات جامعية.', coverageEn: 'Multidisciplinary, sourced from university repositories.',
+        materials: 'أطروحات ماجستير ودكتوراه بنصها الكامل.', materialsEn: 'Master\'s and doctoral theses with full text.',
+        features: 'بحث بالكلمات وتصفية بالتاريخ والمستوى الدراسي واللغة.', featuresEn: 'Keyword search with date, degree level, and language filters.',
+        registration: 'لا يتطلب تسجيلًا.', registrationEn: 'No registration required.',
+        fullText: 'يرتبط بالنسخ الكاملة المتاحة في المستودعات المصدر.', fullTextEn: 'Links to full copies in source repositories.',
+        lisUse: 'لمراجعة الأدبيات في الأطروحات ودراسات المنهجية.', lisUseEn: 'For literature reviews and methodological studies in theses.',
+        url: 'https://oatd.org/' },
+      { id: 'db-opendoar', category: 'repositories', access: 'open', verified: '2026-12-05',
+        name: 'دليل المستودعات مفتوحة الوصول OpenDOAR', nameEn: 'Directory of Open Access Repositories (OpenDOAR)',
+        purpose: 'دليل جودة لمستودعات البحث مفتوحة الوصول حول العالم.', purposeEn: 'A quality-assured directory of open-access research repositories worldwide.',
+        coverage: 'تخصصات متعددة، مع وصف سياسات كل مستودع.', coverageEn: 'Multidisciplinary, with each repository\'s policy profile.',
+        materials: 'مستودعات مؤسسات وتخصصات، ومحتواها وصلاحيات إعادة استخدامها.', materialsEn: 'Institutional and disciplinary repositories, their content and reuse policies.',
+        features: 'بحث وتصفية بالموقع والمحتوى والبرمجيات.', featuresEn: 'Search and filter by region, content type, and software.',
+        registration: 'لا يتطلب تسجيلًا.', registrationEn: 'No registration required.',
+        fullText: 'دليل للمستودعات، وليس استضافة للنصوص.', fullTextEn: 'A directory of repositories, not a host of texts.',
+        lisUse: 'لاختيار مستودعات موثوقة عند بناء سياسات الوصول المفتوح.', lisUseEn: 'For identifying reputable repositories when building open-access policies.',
+        url: 'https://v2.sherpa.ac.uk/opendoar/' }
+      ],
+      tools: [
+      { id: 'tool-zotero', category: 'reference', access: 'freemium', verified: '2026-12-05',
+        name: 'زوتيرو', nameEn: 'Zotero',
+        desc: 'أداة مجانية مفتوحة المصدر لجمع المراجع وتنظيمها وتوثيقها تلقائيًا.', descEn: 'A free, open-source tool to collect, organise, and automatically cite references.',
+        purpose: 'إدارة المراجع الشخصية والاستشهاد أثناء الكتابة.', purposeEn: 'Managing personal references and citing while writing.',
+        useCase: 'بناء مكتبة مراجعك ومزامنتها واستشهادها داخل محرر النصوص.', useCaseEn: 'Building a synced reference library and citing inside a word processor.',
+        url: 'https://www.zotero.org/' },
+      { id: 'tool-mendeley', category: 'reference', access: 'freemium', verified: '2026-12-05',
+        name: 'منديلي', nameEn: 'Mendeley',
+        desc: 'منظم مراجع ومدير أوراق بحثية من إلزفير، يشمل شبكة بحثية.', descEn: 'A reference manager and PDF organiser from Elsevier, with a researcher network.',
+        purpose: 'تنظيم الأوراق والتعاون داخل مجموعات بحثية.', purposeEn: 'Organising papers and collaborating in groups.',
+        useCase: 'تخزين الأوراق وقراءتها وتأشيرها ومشاركتها مع فريق بحث.', useCaseEn: 'Storing, annotating, and sharing papers with a research team.',
+        url: 'https://www.mendeley.com/' },
+      { id: 'tool-bibtex', category: 'citation', access: 'free', verified: '2026-12-05',
+        name: 'JabRef — مدير ملفات BibTeX', nameEn: 'JabRef — BibTeX reference manager',
+        desc: 'مدير مراجع مفتوح المصدر يعمل بملفات BibTeX و LaTeX.', descEn: 'An open-source reference manager built around BibTeX and LaTeX files.',
+        purpose: 'إدارة مراجع LaTeX بدقة.', purposeEn: 'Managing LaTeX references precisely.',
+        useCase: 'إعداد مراجع الرسائل العلمية بصيغة BibTeX.', useCaseEn: 'Preparing thesis bibliographies in BibTeX.',
+        url: 'https://www.jabref.org/' },
+      { id: 'tool-overleaf', category: 'writing', access: 'freemium', verified: '2026-12-05',
+        name: 'أوفرليف', nameEn: 'Overleaf',
+        desc: 'محرر LaTeX تعاوني سحابي لإعداد الأوراق والرسائل العلمية.', descEn: 'A collaborative cloud LaTeX editor for papers and theses.',
+        purpose: 'كتابة الأبحاث بصيغة LaTeX مع زملاءك.', purposeEn: 'Writing research in LaTeX with collaborators.',
+        useCase: 'التحرير المشترك لرسالة أو ورقة بقالب جامعي.', useCaseEn: 'Co-editing a thesis or paper with a university template.',
+        url: 'https://www.overleaf.com/' },
+      { id: 'tool-connected-papers', category: 'discovery', access: 'freemium', verified: '2026-12-05',
+        name: 'كونيكتد بيبيرز', nameEn: 'Connected Papers',
+        desc: 'أداة بصرية تبني رسمًا بيانيًا للأوراق المرتبطة بأي ورقة بداية.', descEn: 'A visual tool building a graph of papers related to any starting paper.',
+        purpose: 'استكشاف أدبيات مجهولة عبر شبكات التشابه.', purposeEn: 'Exploring unfamiliar literature via similarity graphs.',
+        useCase: 'توسيع مراجعة الأدبيات من ورقة محورية إلى شبكة أوسع.', useCaseEn: 'Expanding a literature review outward from a pivotal paper.',
+        url: 'https://www.connectedpapers.com/' },
+      { id: 'tool-openrefine', category: 'data', access: 'free', verified: '2026-12-05',
+        name: 'أوبن ريفاين', nameEn: 'OpenRefine',
+        desc: 'أداة مفتوحة المصدر لتنظيف البيانات الفوضوية وتوحيدها.', descEn: 'An open-source tool for cleaning and reconciling messy data.',
+        purpose: 'تنظيف بيانات الفهرسة والميتاداتا المكتبية.', purposeEn: 'Cleaning cataloguing and library metadata.',
+        useCase: 'توحيد أسماء المؤلفين وتنقية السجلات قبل الاستيراد للفهرس.', useCaseEn: 'Normalising author names and reconciling records before catalogue import.',
+        url: 'https://openrefine.org/' },
+      { id: 'tool-archivematica', category: 'preservation', access: 'freemium', verified: '2026-12-05',
+        name: 'أركيفيماتيكا', nameEn: 'Archivematica',
+        desc: 'نظام مفتوح المصدر للأرشفة الرقمية طويلة الأمد وفق معيار OAIS.', descEn: 'An open-source digital preservation system following the OAIS standard.',
+        purpose: 'حفظ المجموعات الرقمية على المدى الطويل.', purposeEn: 'Long-term preservation of digital collections.',
+        useCase: 'بناء سير عمل أرشفة للمجموعات التاريخية المكتسبة رقميًا.', useCaseEn: 'Building a preservation workflow for digitised historical collections.',
+        url: 'https://www.archivematica.org/' },
+      { id: 'tool-marcedit', category: 'metadata', access: 'free', verified: '2026-12-05',
+        name: 'مارك إيديت', nameEn: 'MarcEdit',
+        desc: 'أداة مجانية لتحرير وتحويل سجلات MARC وبيانات الميتاداتا.', descEn: 'A free utility for editing and converting MARC records and metadata.',
+        purpose: 'معالجة سجلات الفهرسة بالجملة.', purposeEn: 'Batch-processing catalogue records.',
+        useCase: 'تحويل سجلات MARC إلى صيغ أخرى أو إصلاحها قبل التحميل للفهرس.', useCaseEn: 'Converting or fixing MARC records before loading into a catalogue.',
+        url: 'https://marcedit.reeset.net/' },
+      { id: 'tool-tesseract', category: 'ocr', access: 'free', verified: '2026-12-05',
+        name: 'تيسيراكت — محرك OCR', nameEn: 'Tesseract OCR',
+        desc: 'محرك تعرف ضوئي على الحروف مفتوح المصدر يدعم أكثر من 100 لغة.', descEn: 'An open-source optical character recognition engine supporting 100+ languages.',
+        purpose: 'تحويل المستندات الممسوحة إلى نص قابل للبحث.', purposeEn: 'Turning scanned documents into searchable text.',
+        useCase: 'رقمنة أرشيف ورقي وجعله قابلاً للفهرسة والبحث.', useCaseEn: 'Digitising a paper archive and making it searchable.',
+        url: 'https://github.com/tesseract-ocr/tesseract' },
+      { id: 'tool-koha', category: 'lms', access: 'free', verified: '2026-12-05',
+        name: 'كوها', nameEn: 'Koha',
+        desc: 'نظام متكامل لإدارة المكتبات مفتوح المصدر، من الفهرسة إلى الإعارة.', descEn: 'A full-featured open-source integrated library system, from cataloguing to circulation.',
+        purpose: 'تشغيل عمليات المكتبة اليومية.', purposeEn: 'Running daily library operations.',
+        useCase: 'إدارة الفهرسة والإعارة والمستفيدين في مكتبة صغيرة.', useCaseEn: 'Managing cataloguing, circulation, and patrons in a small library.',
+        url: 'https://koha-community.org/' },
+      { id: 'tool-dspace', category: 'lms', access: 'free', verified: '2026-12-05',
+        name: 'دي سبيس', nameEn: 'DSpace',
+        desc: 'منصة مفتوحة المصدر لبناء المستودعات المؤسسية للأبحاث والرسائل.', descEn: 'Open-source platform for building institutional repositories of research and theses.',
+        purpose: 'استضافة مخرجات مؤسستك البحثية.', purposeEn: 'Hosting your institution\'s research output.',
+        useCase: 'نشر رسائل وأبحاث الجامعة في مستودع مفتوح.', useCaseEn: 'Publishing university theses and papers in an open repository.',
+        url: 'https://dspace.lyrasis.org/' },
+      { id: 'tool-tableau-public', category: 'visualization', access: 'freemium', verified: '2026-12-05',
+        name: 'تابلو ببلك', nameEn: 'Tableau Public',
+        desc: 'منصة مجانية لإنشاء تصورات بصرية تفاعلية للبيانات ونشرها.', descEn: 'A free platform for building and publishing interactive data visualisations.',
+        purpose: 'تصور إحصاءات المكتبة والاستخدام.', purposeEn: 'Visualising library and usage statistics.',
+        useCase: 'عرض لوحات تفاعلية عن إحصاءات الإعارة أو الاستخدام للإدارة.', useCaseEn: 'Presenting interactive dashboards of circulation or usage to management.',
+        url: 'https://public.tableau.com/' },
+      { id: 'tool-trello', category: 'productivity', access: 'freemium', verified: '2026-12-05',
+        name: 'تريلو', nameEn: 'Trello',
+        desc: 'أداة لإدارة المشاريع بلوحات وقوائم مهارات مرنة.', descEn: 'A project management tool using boards and flexible task lists.',
+        purpose: 'تنظيم مهام فريق المكتبة أو مشروع دراسي.', purposeEn: 'Organising library-team or study tasks.',
+        useCase: 'تتبع مراحل مشروع رقمنة أو واجب جماعي.', useCaseEn: 'Tracking phases of a digitisation project or group assignment.',
+        url: 'https://trello.com/' },
+      { id: 'tool-obsidian', category: 'productivity', access: 'freemium', verified: '2026-12-05',
+        name: 'أوبسيديان', nameEn: 'Obsidian',
+        desc: 'تطبيق ملاحظات يعمل بملفات محلية وروابط بين الملاحظات (بيانات شخصية).', descEn: 'A note-taking app on local files with linked notes (a personal knowledge base).',
+        purpose: 'بناء قاعدة معرفية شخصية للمذاكرة والبحث.', purposeEn: 'Building a personal knowledge base for study and research.',
+        useCase: 'ربط ملاحظات المقررات والمصطلحات في شبكة واحدة.', useCaseEn: 'Linking course notes and terminology into one network.',
+        url: 'https://obsidian.md/' },
+      { id: 'tool-vosviewer', category: 'data', access: 'free', verified: '2026-12-05',
+        name: 'فوس فيور', nameEn: 'VOSviewer',
+        desc: 'أداة مجانية لبناء وتصور خرائط ببليومترية وشبكات الاستشهاد.', descEn: 'A free tool for constructing and visualising bibliometric maps and citation networks.',
+        purpose: 'تحليل شبكات التأليف والاستشهاد بصريًا.', purposeEn: 'Visually analysing co-authorship and citation networks.',
+        useCase: 'رسم خريطة مؤسسية لتعاون بحثي في مجلة ما.', useCaseEn: 'Mapping collaboration in a journal\'s research output.',
+        url: 'https://www.vosviewer.com/' }
+      ]
+    };
+    // ── نهاية البيانات ──
+
+    var TYPE_AR = { book: 'كتاب', journal: 'دورية أكاديمية', thesis: 'رسالة جامعية', paper: 'بحث أو مقال',
+      website: 'موقع إلكتروني', video: 'مادة مرئية', tool: 'أداة مهنية', database: 'قاعدة بيانات',
+      repository: 'مستودع رقمي', terminology: 'مصطلحات ومواد تعليمية' };
+    var ACCESS_AR = { free: 'مجاني', open: 'وصول مفتوح', restricted: 'مقيّد',
+      freemium: 'مجاني جزئيًا', institutional: 'مؤسسي' };
+    var LANG_AR = { ar: 'العربية', en: 'الإنجليزية' };
+    var DBCAT_AR = { 'academic-search': 'محركات البحث الأكاديمية', 'library-catalogs': 'فهارس المكتبات',
+      'lis-databases': 'قواعد بيانات المعلومات والمكتبات', 'open-access': 'المجلات مفتوحة الوصول',
+      analytics: 'الاستشهاد والتحليل الببليومتري', 'data-platforms': 'منصات البيانات البحثية',
+      repositories: 'المستودعات المؤسسية', 'thesis-databases': 'قواعد بيانات الرسائل الجامعية' };
+    var TOOLCAT_AR = { reference: 'إدارة المراجع', citation: 'أدوات التوثيق', writing: 'الكتابة الأكاديمية',
+      discovery: 'اكتشاف الأدبيات', data: 'تحليل البيانات', preservation: 'الحفظ الرقمي',
+      metadata: 'إنشاء الميتاداتا', ocr: 'التعرف الضوئي والرقمنة', lms: 'أنظمة إدارة المكتبات',
+      visualization: 'التصور البصري للبيانات', productivity: 'الإنتاجية وإدارة المشاريع' };
+
+    // الفرص والتدريب: تُضاف كل فرصة في سطر واحد، ويُبنى كرتها وصفحة تفاصيلها تلقائيًا.
+    // { id: 'opp-1', title: 'اسم الفرصة', org: 'الجهة المنظمة', desc: 'وصف مختصر', url: 'https://…' }
+    var OPPORTUNITIES = [];
+
+    var KEYS = { library: 'resources', databases: 'databases', tools: 'tools' };
+
+    function label(map, key) { return map[key] || key || ''; }
+
+    function view(kind, raw) {
+      if (kind === 'library') {
+        return { id: raw.id, list: 'library', title: raw.title, subtitle: raw.author, desc: raw.desc,
+          chips: [[label(TYPE_AR, raw.type), true], [label(ACCESS_AR, raw.access), false]],
+          meta: 'آخر تحقق: ' + raw.verified, url: raw.url,
+          rows: [['النوع', label(TYPE_AR, raw.type)], ['الموضوع', raw.subject],
+                 ['اللغة', label(LANG_AR, raw.language)], ['سنة النشر', raw.date],
+                 ['إتاحة الوصول', label(ACCESS_AR, raw.access)], ['آخر تحقق', raw.verified]],
+          en: [['Title', raw.titleEn], ['Author', raw.authorEn], ['Subject', raw.subjectEn],
+               ['Description', raw.descEn]] };
+      }
+      if (kind === 'databases') {
+        return { id: raw.id, list: 'databases', title: raw.name, desc: raw.purpose,
+          chips: [[label(DBCAT_AR, raw.category), true], [label(ACCESS_AR, raw.access), false]],
+          meta: 'آخر تحقق: ' + raw.verified, url: raw.url,
+          rows: [['التصنيف', label(DBCAT_AR, raw.category)], ['الغرض', raw.purpose],
+                 ['التغطية', raw.coverage], ['المواد', raw.materials], ['خصائص البحث', raw.features],
+                 ['التسجيل', raw.registration], ['النص الكامل', raw.fullText],
+                 ['الاستخدام في علم المكتبات', raw.lisUse],
+                 ['إتاحة الوصول', label(ACCESS_AR, raw.access)], ['آخر تحقق', raw.verified]],
+          en: [['Name', raw.nameEn], ['Purpose', raw.purposeEn], ['Coverage', raw.coverageEn],
+               ['Materials', raw.materialsEn], ['Search features', raw.featuresEn],
+               ['Registration', raw.registrationEn], ['Full text', raw.fullTextEn],
+               ['LIS use', raw.lisUseEn]] };
+      }
+      return { id: raw.id, list: 'tools', title: raw.name, desc: raw.desc,
+        chips: [[label(TOOLCAT_AR, raw.category), true], [label(ACCESS_AR, raw.access), false]],
+        meta: 'آخر تحقق: ' + raw.verified, url: raw.url,
+        rows: [['التصنيف', label(TOOLCAT_AR, raw.category)], ['الوصف', raw.desc], ['الغرض', raw.purpose],
+               ['حالة الاستخدام', raw.useCase], ['إتاحة الوصول', label(ACCESS_AR, raw.access)],
+               ['آخر تحقق', raw.verified]],
+        en: [['Name', raw.nameEn], ['Description', raw.descEn], ['Purpose', raw.purposeEn],
+             ['Use case', raw.useCaseEn]] };
+    }
+
+    function findItem(kind, id) {
+      var rows = DATA[KEYS[kind]] || [];
+      for (var i = 0; i < rows.length; i++) {
+        if (rows[i].id === id) { return view(kind, rows[i]); }
+      }
+      if (kind === 'opportunities') {
+        for (var j = 0; j < OPPORTUNITIES.length; j++) {
+          var opp = OPPORTUNITIES[j];
+          if (opp.id === id) {
+            return { id: opp.id, list: 'opportunities', title: opp.title, subtitle: opp.org, desc: opp.desc,
+              chips: [[opp.chip || 'فرصة تدريبية', true]], meta: opp.meta || '', url: opp.url,
+              linkLabel: 'رابط الفرصة:',
+              rows: [['الجهة المنظمة', opp.org || ''], ['التصنيف', opp.chip || 'فرصة تدريبية']], en: [] };
+          }
+        }
+      }
+      return null;
+    }
+
+    function chipsInto(box, chips) {
+      box.innerHTML = '';
+      chips.forEach(function (pair) {
+        var chip = document.createElement('span');
+        chip.className = pair[1] ? 'chip teal' : 'chip';
+        chip.textContent = pair[0];
+        box.appendChild(chip);
+      });
+    }
+
+    function rowsInto(box, pairs, ltrValues) {
+      box.innerHTML = '';
+      pairs.forEach(function (pair) {
+        if (!pair[1]) { return; }
+        var dt = document.createElement('dt');
+        var dd = document.createElement('dd');
+        dt.textContent = pair[0];
+        dd.textContent = pair[1];
+        if (ltrValues && /^[0-9٠-٩]{4}-/.test(pair[1])) { dd.dir = 'ltr'; }
+        box.appendChild(dt);
+        box.appendChild(dd);
+      });
+    }
+
+    function cardFor(kind, raw) {
+      var item = view(kind, raw);
+      var card = document.createElement('article');
+      card.className = 'card';
+      var chips = document.createElement('div');
+      chips.className = 'chips';
+      chipsInto(chips, item.chips);
+      card.appendChild(chips);
+      var h3 = document.createElement('h3');
+      var a = document.createElement('a');
+      a.href = '#' + kind + '/' + item.id;
+      a.title = 'صفحة تفاصيل: ' + item.title;
+      a.textContent = item.title;
+      h3.appendChild(a);
+      card.appendChild(h3);
+      if (item.subtitle) {
+        var sub = document.createElement('p');
+        sub.className = 'author';
+        sub.textContent = item.subtitle;
+        card.appendChild(sub);
+      }
+      var desc = document.createElement('p');
+      desc.className = 'desc';
+      desc.textContent = item.desc;
+      card.appendChild(desc);
+      if (item.meta) {
+        var meta = document.createElement('p');
+        meta.className = 'meta';
+        meta.textContent = item.meta;
+        card.appendChild(meta);
+      }
+      var btn = document.createElement('button');
+      btn.className = 'card-btn';
+      btn.type = 'button';
+      btn.textContent = 'أضف إلى المحفوظات';
+      card.appendChild(btn);
+      return card;
+    }
+
+    function renderList(kind) {
+      var grid = document.getElementById(kind + '-grid');
+      if (!grid) { return; }
+      var rows = DATA[KEYS[kind]] || [];
+      grid.innerHTML = '';
+      rows.forEach(function (raw) { grid.appendChild(cardFor(kind, raw)); });
+      var count = document.getElementById(kind + '-count');
+      if (count) { count.textContent = 'الموارد المعروضة: ' + rows.length; }
+    }
+
+    function renderOpportunities() {
+      var grid = document.getElementById('opps-grid');
+      if (!grid || !OPPORTUNITIES.length) { return; }
+      grid.innerHTML = '';
+      OPPORTUNITIES.forEach(function (opp) {
+        var card = document.createElement('article');
+        card.className = 'card';
+        var chips = document.createElement('div');
+        chips.className = 'chips';
+        var chip = document.createElement('span');
+        chip.className = 'chip teal';
+        chip.textContent = opp.chip || 'فرصة تدريبية';
+        chips.appendChild(chip);
+        card.appendChild(chips);
+        var h3 = document.createElement('h3');
+        var a = document.createElement('a');
+        a.href = '#opportunities/' + opp.id;
+        a.title = 'صفحة تفاصيل الفرصة: ' + opp.title;
+        a.textContent = opp.title;
+        h3.appendChild(a);
+        card.appendChild(h3);
+        var org = document.createElement('p');
+        org.className = 'author';
+        org.textContent = opp.org || '';
+        card.appendChild(org);
+        var desc = document.createElement('p');
+        desc.className = 'desc';
+        desc.textContent = opp.desc || '';
+        card.appendChild(desc);
+        grid.appendChild(card);
+      });
+      var count = document.getElementById('opps-count');
+      if (count) { count.textContent = 'الفرص المعروضة: ' + OPPORTUNITIES.length; }
+    }
+
+    function showRoute(id, navKey) {
+      if (!ROUTES[id]) { id = 'home'; }
+      Object.keys(ROUTES).forEach(function (key) {
+        ROUTES[key].forEach(function (sec) {
+          var el = document.getElementById(sec);
+          if (el) { el.hidden = (key !== id); }
+        });
+      });
+      var active = navKey || id;
+      var links = document.querySelectorAll('.nav a');
+      for (var i = 0; i < links.length; i++) {
+        var target = links[i].getAttribute('href').replace('#', '');
+        if (target === active) {
+          links[i].setAttribute('aria-current', 'page');
+        } else {
+          links[i].removeAttribute('aria-current');
+        }
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function renderDetail(kind, id) {
+      var item = findItem(kind, id);
+      document.getElementById('detail-title').textContent = item.title;
+      chipsInto(document.getElementById('detail-chips'), item.chips);
+      var sub = document.getElementById('detail-author');
+      sub.textContent = item.subtitle || '';
+      sub.hidden = !item.subtitle;
+      document.getElementById('detail-desc').textContent = item.desc;
+      rowsInto(document.getElementById('detail-rows'), item.rows, true);
+      rowsInto(document.getElementById('detail-en-rows'), item.en, false);
+      document.getElementById('detail-en-box').hidden = !item.en.length;
+      document.getElementById('detail-link-label').textContent = item.linkLabel || 'رابط الوصول:';
+      var box = document.getElementById('detail-link-box');
+      var link = document.getElementById('detail-link');
+      link.innerHTML = '';
+      if (item.url) {
+        var a = document.createElement('a');
+        a.href = item.url;
+        a.textContent = item.url;
+        a.dir = 'ltr';
+        a.title = 'رابط الوصول إلى ' + item.title;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        link.appendChild(a);
+        box.hidden = false;
+      } else {
+        box.hidden = true;
+      }
+      document.getElementById('detail-note').hidden = !!item.url;
+      var back = document.getElementById('detail-back');
+      back.href = '#' + item.list;
+      back.title = 'الرجوع إلى ' + SECTIONS[item.list];
+    }
+
+    function route() {
+      var parts = (location.hash || '#home').replace('#', '').split('/');
+      var list = parts[0];
+      var id = parts[1];
+      if (id && SECTIONS[list] && findItem(list, id)) {
+        renderDetail(list, id);
+        showRoute('detail', list);
+      } else {
+        showRoute(ROUTES[list] ? list : 'home');
+      }
+    }
+
+    window.addEventListener('hashchange', route);
+    renderList('library');
+    renderList('databases');
+    renderList('tools');
+    renderOpportunities();
+    route();
+
+    function confirmJoin() {
+      var name = document.getElementById('fullname').value;
+      var result = document.getElementById('result');
+      result.textContent = name ? 'تم تسجيل البيانات، وسيظهر لك رقم العضوية.' : 'يرجى كتابة الاسم أولًا.';
+    }
+  </script>
+</body>
+</html>
