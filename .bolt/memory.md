@@ -1,29 +1,51 @@
-# Project memory
+# دليلك | YOUR GUIDE — Project Memory
 
-## Product intent & audience
+## What this project is
 
-- مشروع عربي باسم «دليلك»: منصة موردون تعليمية/مهنية لجمهور متعدد (طلاب، باحثون، جمهور عام).
-- الأقسام: رئيسية، مكتبة معرفية (`#library`)، دليل الطالب (`#student`)، قواعد بيانات، أدوات، فرص (وظائف/منح/مؤتمرات)، لوحة إدارة.
-- دعم ثنائي اللغة عربي/إنجليزي مع تبديل RTL/LTR وحفظ اللغة.
+A bilingual (Arabic-first) LIS knowledge platform: pure HTML/CSS/Vanilla JS
+SPA (no frameworks — explicit constraint, never migrate), hash router in
+`src/router.js`, i18n dictionary in `src/i18n/dictionary.js`, local
+persistence via `src/store/localStore.js` (localStorage) and
+`src/store/idb.js` (IndexedDB for admin records).
 
-## Brand personality & voice
+## Routes (all working)
 
-- نبرة إرشادية عربية، تحية «دليلك»، أسلوب منظم وموجّه للطالب/الباحث.
+`#home`, `#library`, `#library/:id`, `#databases`, `#databases/:id`,
+`#tools`, `#tools/:id`, `#student`, `#student/:courseId`, `#opportunities`,
+`#opportunities/:id`, `#admin`, `#about`. Unknown hashes fall back to home.
 
-## Visual design & UX direction
+## Key architecture decisions
 
-- تصميم HTML/CSS/JS خالص (بدون إطار عمل) — **قيد صريح: ممنوع تغيير التصميم/الألوان/الخطوط أو التحول لإطار آخر**.
-- بناء SPA عبر hash router (`src/router.js`) + i18n قاموسي (`src/i18n/dictionary.js`) + تخزين محلي للمفضلة/الملاحظات/الدورات.
-- واجهات مكتملة لكن غير مربوطة: صفحة الفرص (opportunities.js)، لوحة الإدارة (admin.js — يتيمة بلا مسار ولا رابط)، تفاصيل قواعد البيانات والأدوات (`#databases/<id>`، `#tools/<id>`).
-- طبقة دمج بيانات ثابتة + سجلات إدارة مكتوبة لكن مستغلة فقط في الفرص.
+- Static datasets in `src/data/*.js` merge with admin-created IndexedDB
+  records through `src/data/merged.js`; only `published` admin records are
+  public. Opportunities fully use this layer; library/databases/tools
+  render static sets directly.
+- Admin (`#admin`) is linked from the footer only, not the public nav.
+- PWA: `public/sw.js` registered from `src/main.js`; precached shell,
+  network-first navigations, never caches cross-origin responses.
 
-## Decisions, constraints & rationale
+## Fixed (2026-12)
 
-- **قرار**: استكمال المشروع القائم فقط — ممنوع إعادة البناء من الصفر، تعديل/حذف ملفات، أو أي تغيير بصري.
-- لا تنفيذ بدون موافقة المستخدم (طلب تقرير فحص وانتظر موافقته).
-- ترتيب الاستكمال المتفق عليه مقترحًا: (1) إصلاح فلتر تصنيفات قواعد البيانات، (2) تسجيل مسارات التفاصيل + تفعيل الفرص بدل «قريبًا» + مسار تفاصيل الفرصة، (3) توصيل `#admin` دون إظهاره في القائمة العامة، (4) توحيد المفضلة وطبقة الدمج على كل الأقسام، (5) تحسينات اختيارية لاحقًا (تخزين سحابي، حسابات).
+- Databases category filter was passing `Object.keys(DB_CATEGORIES)` —
+  numeric indexes instead of category ids; fixed to pass `DB_CATEGORIES`.
+- `merged.js` imports were root-relative (`./store/...` from `src/data/`);
+  fixed to correct relative paths.
+- `DB_CONFIG`/`TOOL_CONFIG` lacked `titleKey/leadKey/categories/detailRows`
+  (definitions were duplicated inline instead); consolidated into configs.
+- Missing `TERMINOLOGY` import in `directories.js` restored.
+- Opportunities route was a placeholder and had no detail route; both are
+  now wired to the existing `opportunities.js` implementation.
+- Admin had no section in `index.html` and no route; added `#admin` section
+  + route + styles (views.css) matching existing tokens.
+- Library reset-filters no longer re-renders from stale input values; it
+  clears inputs in place.
+- Audience cards: student → `#student`, researcher → `#library`,
+  professional → `#tools`.
 
-## Open questions & assumptions
+## Constraints (do not violate)
 
-- الأخطاء المكتشفة بانتظار الإصلاح: فلتر تصنيفات قواعد البيانات معطوب (يظهر أرقام بدل الأسماء)، مفتاح ترجمة مفقود للعناصر المؤرشفة، تعارض معرّفات المفضلة (بسيطة vs مركبة للفرص)، زر إعادة تعيين الفلاتر في المكتبة قد يفقد البحث، روابط الجمهور في الرئيسية تؤدي كلها للمكتبة عدا الطلاب، مسار «قريبًا» مستورد دون استخدام.
-- بانتظار موافقة المستخدم على البدء بالخطوتين 1 و2.
+- Never rebuild, redesign, or migrate to a framework; keep colors/typography
+  (`--navy #17324D`, `--teal #168C8C`, `--ivory #F8F7F2`).
+- No auth / no cloud sync: admin is local-only by design — document it that
+  way; never claim secure authentication or synchronization exists.
+- Never invent opportunity/scholarship content.

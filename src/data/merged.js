@@ -1,11 +1,11 @@
 // Merged content layer: static datasets + admin-created records from
 // IndexedDB. Reads return a uniform shape for each content type so
 // public views render both seamlessly.
-import contentStore from "./store/idb.js";
-import { RESOURCES } from "./data/resources.js";
-import { DATABASES } from "./data/databases.js";
-import { TOOLS } from "./data/tools.js";
-import { OPPORTUNITIES } from "./data/opportunities.js";
+import contentStore from "../store/idb.js";
+import { RESOURCES } from "./resources.js";
+import { DATABASES } from "./databases.js";
+import { TOOLS } from "./tools.js";
+import { OPPORTUNITIES } from "./opportunities.js";
 
 const STATIC_SETS = {
   resource: RESOURCES,

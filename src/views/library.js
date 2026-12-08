@@ -178,7 +178,17 @@ export function renderLibrary(root, lang) {
     filters.language = "";
     filters.access = "";
     filters.sort = "newest";
-    renderLibrary(root, lang);
+    const searchInput = root.querySelector("#lib-search");
+    if (searchInput) searchInput.value = "";
+    const typeSelect = root.querySelector("#lib-type");
+    if (typeSelect) typeSelect.value = "";
+    const langSelect = root.querySelector("#lib-lang");
+    if (langSelect) langSelect.value = "";
+    const accessSelect = root.querySelector("#lib-access");
+    if (accessSelect) accessSelect.value = "";
+    const sortSelect = root.querySelector("#lib-sort");
+    if (sortSelect) sortSelect.value = "newest";
+    applyAndRender();
   });
 
   grid.addEventListener("click", (e) => {
