@@ -29,6 +29,7 @@ const TYPE_LABELS = {
   tool: "admin.totalTools",
   opportunity: "admin.totalOpportunities",
   glossary: "admin.totalGlossary",
+  course: "admin.totalCourses",
   announcement: "admin.totalAnnouncements",
 };
 
