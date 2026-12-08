@@ -1,0 +1,160 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(248, 247, 242, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 72px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--navy);
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  background: var(--navy);
+  color: var(--surface);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--navy);
+}
+
+.brand-tag {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  color: var(--ink);
+  font-weight: 500;
+  padding: var(--space-1) 4px;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--teal);
+  border-bottom-color: var(--teal);
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: transparent;
+  border: 0;
+  padding: var(--space-1);
+  cursor: pointer;
+}
+
+.nav-toggle-bar {
+  width: 24px;
+  height: 2px;
+  background: var(--navy);
+  border-radius: 2px;
+}
+
+.site-main {
+  display: block;
+}
+
+.section {
+  padding-block: var(--space-8);
+}
+
+.section-mist {
+  background: var(--mist);
+}
+
+.section-navy {
+  background: var(--navy);
+  color: var(--ivory);
+}
+
+.section-navy .section-title {
+  color: var(--ivory);
+}
+
+.site-footer {
+  background: var(--navy-deep);
+  color: var(--steel-light);
+  padding-block: var(--space-6);
+}
+
+.footer-inner {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.footer-inner .brand-name {
+  color: var(--ivory);
+  font-size: 1.2rem;
+}
+
+.footer-tagline {
+  color: var(--steel-light);
+  margin-top: var(--space-1);
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.footer-nav a {
+  color: var(--steel-light);
+}
+
+.footer-nav a:hover,
+.footer-nav a:focus-visible {
+  color: var(--surface);
+}
+
+.footer-note {
+  font-size: 0.85rem;
+  color: var(--steel);
+}

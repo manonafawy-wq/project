@@ -1,0 +1,20 @@
+{
+  "name": "دليلك | YOUR GUIDE",
+  "short_name": "دليلك",
+  "description": "منصة معرفية ثنائية اللغة لطلاب والباحثين والمهنيين في علوم المكتبات والمعلومات.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F8F7F2",
+  "theme_color": "#17324D",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
