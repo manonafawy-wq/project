@@ -12,7 +12,7 @@ export function renderAudiences(root, lang) {
         <article class="audience-card">
           <h3>${t(lang, `audiences.${path}.title`)}</h3>
           <p>${t(lang, `audiences.${path}.description`)}</p>
-          <a class="card-link" href="#${path === "student" ? "student" : path === "researcher" ? "library" : "tools"}">${t(lang, `audiences.${path}.link`)}</a>
+          <a class="card-link" href="#${path === "student" ? "student" : "library"}">${t(lang, `audiences.${path}.link`)}</a>
         </article>`
         )
         .join("")}

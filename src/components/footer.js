@@ -13,7 +13,6 @@ export function renderFooter(root, lang) {
         <a href="#databases">${t(lang, "nav.databases")}</a>
         <a href="#tools">${t(lang, "nav.tools")}</a>
         <a href="#about">${t(lang, "nav.about")}</a>
-        <a href="#admin">${t(lang, "admin.title")}</a>
       </nav>
       <p class="footer-note">${t(lang, "footer.note")}</p>
     </div>

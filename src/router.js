@@ -4,9 +4,8 @@
 import { renderLibrary, renderResourceDetail, renderSavedResources } from "./views/library.js";
 import { renderStudentPlan, renderCourse } from "./views/student.js";
 import { renderDatabases, renderDatabaseDetail, renderTools, renderToolDetail } from "./views/directories.js";
-import { renderOpportunities, renderOpportunityDetail } from "./views/opportunities.js";
-import { renderAdmin } from "./views/admin.js";
 import { renderAbout } from "./components/sections.js";
+import { renderPlaceholder } from "./components/sections.js";
 
 export function currentRoute() {
   return window.location.hash.replace(/^#/, "") || "home";
@@ -33,8 +32,6 @@ export function routeView(hash, lang) {
     student: [makeRoute("student", "student-root")],
     "student-detail": [makeRoute("student-detail", "student-detail-root")],
     opportunities: [makeRoute("opportunities", "opportunities-root")],
-    "opportunities-detail": [makeRoute("opportunities-detail", "opportunities-detail-root")],
-    admin: [makeRoute("admin", "admin-root")],
     about: [makeRoute("about", "about-content")],
   };
 
@@ -47,7 +44,6 @@ export function routeView(hash, lang) {
   if (head === "student" && param) key = "student-detail";
   if (head === "databases" && param) key = "databases-detail";
   if (head === "tools" && param) key = "tools-detail";
-  if (head === "opportunities" && param) key = "opportunities-detail";
   if (!(key in routes)) key = "home";
 
   routes[key].forEach(({ section, root }) => {
@@ -82,18 +78,10 @@ export function routeView(hash, lang) {
         renderCourse(root, lang, param);
         break;
       case "opportunities":
-        renderOpportunities(root, lang);
-        break;
-      case "opportunities-detail":
-        renderOpportunityDetail(root, lang, param);
-        break;
-      case "admin":
-        renderAdmin(root, lang);
+        renderPlaceholder(root, lang, "opportunities");
         break;
       case "about":
         if (!root.childElementCount) renderAbout(root, lang);
-        break;
-      default:
         break;
     }
   });

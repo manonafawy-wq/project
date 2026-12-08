@@ -11,13 +11,6 @@ import { renderAudiences, renderFeatures, renderAbout } from "./components/secti
 import { renderFooter } from "./components/footer.js";
 import { currentRoute, routeView } from "./router.js";
 
-function registerServiceWorker() {
-  if (!("serviceWorker" in navigator)) return;
-  navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {
-    // Offline support is optional — the site keeps working without it.
-  });
-}
-
 let lang = getInitialLanguage();
 
 function renderStatic() {
@@ -44,4 +37,3 @@ window.addEventListener("hashchange", () => routeView(currentRoute(), lang));
 
 renderStatic();
 routeView(currentRoute(), lang);
-registerServiceWorker();

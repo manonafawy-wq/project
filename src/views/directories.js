@@ -1,6 +1,6 @@
 import { t } from "../i18n/language.js";
 import { store } from "../store/localStore.js";
-import { DATABASES, TERMINOLOGY, findDatabase, relatedDatabases } from "../data/databases.js";
+import { DATABASES, findDatabase, relatedDatabases } from "../data/databases.js";
 import { TOOLS, TOOL_CATEGORIES, findTool, relatedTools } from "../data/tools.js";
 
 const DB_CATEGORIES = [
@@ -207,7 +207,27 @@ function renderDetail(root, lang, item, config) {
 }
 
 export function renderDatabases(root, lang) {
-  const view = makeView(DATABASES, DB_CONFIG);
+  const view = makeView(DATABASES, {
+    id: "db",
+    route: "databases",
+    titleKey: "directories.dbTitle",
+    leadKey: "directories.dbLead",
+    catKey: "dbCategories",
+    categories: Object.keys(DB_CATEGORIES),
+    sort: (list) => [...list].sort((a, b) => a.name.en.localeCompare(b.name.en)),
+    detailRows: (d, lang) => [
+      ["purpose", d.purpose[lang]],
+      ["coverage", d.coverage[lang]],
+      ["materials", d.materials[lang]],
+      ["searchFeatures", d.searchFeatures[lang]],
+      ["accessModel", t(lang, `directories.accessNames.${d.accessModel}`)],
+      ["registration", d.registration[lang]],
+      ["fullText", d.fullText[lang]],
+      ["lisUse", d.lisUse[lang]],
+      ["verified", d.verified],
+    ],
+    related: relatedDatabases,
+  });
   return view(root, lang);
 }
 
@@ -216,7 +236,22 @@ export function renderDatabaseDetail(root, lang, id) {
 }
 
 export function renderTools(root, lang) {
-  const view = makeView(TOOLS, TOOL_CONFIG);
+  const view = makeView(TOOLS, {
+    id: "tool",
+    route: "tools",
+    titleKey: "directories.toolTitle",
+    leadKey: "directories.toolLead",
+    catKey: "toolCategories",
+    categories: TOOL_CATEGORIES,
+    sort: (list) => [...list].sort((a, b) => a.name.en.localeCompare(b.name.en)),
+    detailRows: (tool, lang) => [
+      ["purpose", tool.purpose[lang]],
+      ["accessModel", t(lang, `directories.accessNames.${tool.accessModel}`)],
+      ["useCase", tool.useCase[lang]],
+      ["verified", tool.verified],
+    ],
+    related: relatedTools,
+  });
   return view(root, lang);
 }
 
@@ -227,39 +262,14 @@ export function renderToolDetail(root, lang, id) {
 const DB_CONFIG = {
   id: "db",
   route: "databases",
-  titleKey: "directories.dbTitle",
-  leadKey: "directories.dbLead",
   catKey: "dbCategories",
-  categories: DB_CATEGORIES,
-  sort: (list) => [...list].sort((a, b) => a.name.en.localeCompare(b.name.en)),
-  detailRows: (d, lang) => [
-    ["purpose", d.purpose[lang]],
-    ["coverage", d.coverage[lang]],
-    ["materials", d.materials[lang]],
-    ["searchFeatures", d.searchFeatures[lang]],
-    ["accessModel", t(lang, `directories.accessNames.${d.accessModel}`)],
-    ["registration", d.registration[lang]],
-    ["fullText", d.fullText[lang]],
-    ["lisUse", d.lisUse[lang]],
-    ["verified", d.verified],
-  ],
   related: relatedDatabases,
 };
 
 const TOOL_CONFIG = {
   id: "tool",
   route: "tools",
-  titleKey: "directories.toolTitle",
-  leadKey: "directories.toolLead",
   catKey: "toolCategories",
-  categories: TOOL_CATEGORIES,
-  sort: (list) => [...list].sort((a, b) => a.name.en.localeCompare(b.name.en)),
-  detailRows: (tool, lang) => [
-    ["purpose", tool.purpose[lang]],
-    ["accessModel", t(lang, `directories.accessNames.${tool.accessModel}`)],
-    ["useCase", tool.useCase[lang]],
-    ["verified", tool.verified],
-  ],
   related: relatedTools,
 };
 

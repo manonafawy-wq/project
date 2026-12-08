@@ -3,69 +3,25 @@
 ## Vision
 
 A bilingual (Arabic-first, English second) knowledge platform for Library and
-Information Science (LIS). It serves students, researchers, and professionals
-with a curated library, databases and tools directories, a customizable study
-plan, an opportunities hub, and a local admin dashboard.
+Information Science (LIS). It serves three audiences — **Students**,
+**Researchers**, and **Professionals** — with curated guides, study resources,
+opportunities, and professional tools.
 
-## Actual Status (implemented)
+## Current Status (Foundation Phase)
 
-The project is a complete single-page application (SPA) built with **HTML5,
-CSS3, and Vanilla JavaScript only — no frameworks** — wired together with a
-hash router.
+This repository currently contains **only the foundation**: a responsive,
+bilingual homepage with working navigation and language switching. The
+following are explicitly **not yet implemented**:
 
-### Working, connected features
+- The full library (guides, articles, resources catalog)
+- Opportunities (jobs, scholarships, conferences, training)
+- Admin panel / content management
+- Offline support (PWA / offline-first caching)
+- User accounts / authentication
+- Search across content
 
-- **Home** (`#home`): hero, audience cards, feature cards, about, footer.
-- **Knowledge Library** (`#library`, `#library/<id>`): search, category /
-  language / access filters, sorting, bookmarks (localStorage), detail pages.
-- **Databases directory** (`#databases`, `#databases/<id>`): search, category
-  filter (named categories), detail pages with related entries, bookmarks,
-  bilingual terminology glossary.
-- **Professional tools directory** (`#tools`, `#tools/<id>`): same pattern.
-- **Student Guide** (`#student`, `#student/<courseId>`): 4-year plan
-  (8 semesters × 3 courses), per-course template (notes, terminology,
-  people, references, databases, related courses, quiz, section completion
-  progress), custom course names — all persisted in localStorage.
-- **Opportunities Hub** (`#opportunities`, `#opportunities/<id>`): search,
-  country / category / level / format / status filters, sorting, bookmarks,
-  detail pages. Data comes from the merged layer (static datasets +
-  published admin records from IndexedDB).
-- **Admin dashboard** (`#admin`): linked from the footer only (not a public
-  nav item). Tabs: Overview (counts, recent, drafts), Content (CRUD editor
-  with duplicate-URL check), Backup (JSON export/import). Records live in
-  IndexedDB.
-- **Bilingual AR/EN** with instant RTL/LTR switch, persisted in localStorage.
-- **PWA**: `public/manifest.webmanifest` linked from `index.html`;
-  `public/sw.js` registered from `src/main.js` (precached app shell,
-  network-first navigations, cache-first assets, never caches
-  cross-origin responses).
-
-## Architecture
-
-```
-index.html                 — SPA shell: one <section> per route
-src/
-  main.js                  — entry: renders shell, wires router, registers SW
-  router.js                — hash router (#home, #library/:id, #databases/:id,
-                             #tools/:id, #student/:courseId, #opportunities/:id,
-                             #admin, #about)
-  i18n/
-    dictionary.js          — full ar/en string dictionary
-    language.js            — language + direction management
-  components/              — header, hero, sections (audiences/features/about), footer
-  views/                   — library, directories (databases+tools), student,
-                             opportunities, admin
-  data/                    — static datasets (resources, databases, tools,
-                             opportunities, studyPlan) + merged.js
-                             (static + admin records, publish-status filter)
-  store/
-    localStore.js          — localStorage (bookmarks, courses, notes, quiz)
-    idb.js                 — IndexedDB (admin records, recent, settings)
-  styles/                  — base tokens, layout, components, views, responsive
-public/
-  manifest.webmanifest     — PWA manifest (theme #17324D, bg #F8F7F2)
-  sw.js                    — service worker
-```
+Entry-point pages for Students, Researchers, and Professionals are linked from
+the homepage but show a placeholder until the full platform is built.
 
 ## Brand
 
@@ -77,14 +33,45 @@ public/
 | `--mist`     | `#EEF1F4` | Section / card backgrounds   |
 | `--steel`    | `#6C8EAD` | Secondary text, borders      |
 
-## Limitations (honest scope)
+## Technical Constraints
 
-- **No authentication.** The admin dashboard is a local tool, not a secured
-  area; anyone with the `#admin` link can use it in their own browser.
-- **No cloud sync.** Admin records, bookmarks, and study data live in the
-  user's browser (IndexedDB / localStorage) and do not sync across devices.
-- **Offline support covers the app shell and previously visited content
-  only.** Updating opportunities or external resources requires internet.
-- Opportunity content is verified against official sources as of the
-  `verified` date recorded per entry; deadlines must be confirmed on the
-  official website.
+- HTML5, CSS3, Vanilla JavaScript only. No frameworks.
+- Arabic is the **default** language (`lang="ar"`, `dir="rtl"`).
+- Arabic/English switch is instant and persists in `localStorage`
+  (key: `yourguide-lang`). Direction (`dir`/`lang` attributes) flips with it.
+- All strings live in `src/i18n/dictionary.js`; components never hardcode copy.
+- Modular structure:
+
+```
+index.html            — single-page shell (semantic landmarks)
+src/
+  main.js             — entry: wires modules together
+  i18n/dictionary.js  — ar/en string dictionary
+  i18n/language.js    — language + direction management
+  components/
+    header.js         — brand + navigation + language switch
+    hero.js           — hero section
+    audiences.js      — Students / Researchers / Professionals entry cards
+    features.js       — what the platform will offer (coming-soon notices)
+    footer.js         — footer
+  styles/
+    base.css          — tokens, reset, typography
+    layout.css        — header, footer, container
+    components.css    — buttons, cards, nav, switch
+    responsive.css    — breakpoints
+```
+
+## Navigation (working)
+
+- Home (`#home`)
+- Library (`#library`) — placeholder notice, not built yet
+- Opportunities (`#opportunities`) — placeholder notice, not built yet
+- About (`#about`)
+- Language toggle (AR/EN) — works, updates `dir` + `lang`
+
+Audience entry points scroll to a notice and describe what each track will
+contain; no dead buttons.
+
+## Non-Goals (this phase)
+
+No academic content is invented. No stub buttons. No data persistence.
