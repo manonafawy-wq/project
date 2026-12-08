@@ -31,10 +31,15 @@
 
     * { box-sizing: border-box; }
 
+    [hidden] { display: none !important; }
+
     html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       background: var(--paper);
       color: var(--ink);
       font-family: var(--body);
@@ -64,6 +69,8 @@
       outline: 3px solid var(--teal);
       outline-offset: 2px;
     }
+
+    main { flex: 1 0 auto; }
 
     .container { max-width: 1070px; margin: 0 auto; padding: 0 24px; }
     .center { text-align: center; }
@@ -394,7 +401,7 @@
       </a>
 
       <nav class="nav" aria-label="التنقل الرئيسي">
-        <a href="#home" accesskey="1" tabindex="1" title="الصفحة الرئيسية لمنصة دليلك" aria-current="page">الرئيسية</a>
+        <a href="#home" accesskey="1" tabindex="1" title="الصفحة الرئيسية لمنصة دليلك">الرئيسية</a>
         <a href="#library" accesskey="2" tabindex="2" title="الانتقال إلى المكتبة المعرفية">المكتبة</a>
         <a href="#databases" accesskey="3" tabindex="3" title="الانتقال إلى دليل قواعد البيانات">قواعد البيانات</a>
         <a href="#tools" accesskey="4" tabindex="4" title="الانتقال إلى الأدوات المهنية">الأدوات المهنية</a>
@@ -415,7 +422,7 @@
         <p class="lead">
           دليل متكامل يجمع الموارد والمناهج والممارسات المهنية، <strong>بالعربية والإنجليزية</strong>،
           لطلاب وباحثي ومهنيي المعلومات. المحتوى <u>مراجَع قبل النشر</u>، ومعه <i>مسرد للمصطلحات</i> في كل صفحة،
-          والنموذج الورقي القديم <s>اتوقف</s> بعد التحول للخطة الإلكترونية.
+          والنموذج الورقي القديم <s>أُوقف</s> بعد التحول للخطة الإلكترونية.
           <small>(آخر تحديث للبيانات: ديسمبر ٢٠٢٦)</small>
         </p>
         <div class="hero-actions">
@@ -428,8 +435,8 @@
     <section class="section section-mist" id="audiences">
       <div class="container">
         <div class="page-head">
-          <h2 class="start">لمين المنصة؟</h2>
-          <p class="page-sub">ثلاثة مسارات، ومحتوى واحد منظم يخدم كل واحد فيهم.</p>
+          <h2 class="start">الجمهور المستهدف</h2>
+          <p class="page-sub">ثلاثة مسارات، ومحتوى منظم واحد يخدم كلًّا منها.</p>
         </div>
         <div class="grid">
           <article class="card">
@@ -609,8 +616,8 @@
               <h4 class="start">خطوات البحث في المصادر</h4>
               <ol type="A" class="steps">
                 <li>حدّد موضوع البحث وصياغته في سؤال واحد.</li>
-                <li>اختار الكلمات المفتاحية العربية والإنجليزية.</li>
-                <li>ابدأ بالمكتبة المعرفية وبعدها قواعد البيانات.</li>
+                <li>اختر الكلمات المفتاحية العربية والإنجليزية.</li>
+                <li>ابدأ بالمكتبة المعرفية ثم قواعد البيانات.</li>
               </ol>
             </div>
             <div>
@@ -682,14 +689,14 @@
       <div class="container">
         <div class="page-head">
           <h2 class="start">طلب عضوية</h2>
-          <p class="page-sub">سجّل بياناتك، وهيظهر لك رقم العضوية على الشاشة. النموذج تعليمي ولا يرسل بيانات إلى أي خادم.</p>
+          <p class="page-sub">سجّل بياناتك، وسيظهر لك رقم العضوية على الشاشة. النموذج تعليمي ولا يرسل بيانات إلى أي خادم.</p>
         </div>
 
         <form class="panel form-card" action="#" method="post">
           <div class="form-grid">
             <div class="field">
               <label for="fullname">الاسم بالكامل</label>
-              <input type="text" id="fullname" name="fullname" tabindex="10" placeholder="اكتب الاسم زي البطاقة" required>
+              <input type="text" id="fullname" name="fullname" tabindex="10" placeholder="اكتب الاسم كما في البطاقة" required>
             </div>
             <div class="field">
               <label for="email">البريد الإلكتروني</label>
@@ -725,14 +732,14 @@
             <h4 class="start">مسرد المصطلحات</h4>
             <dl>
               <dt>الفهرس</dt>
-              <dd>قائمة منظمة بمقتنيات المكتبة، بتبيّن مكان كل مصدر وبياناته.</dd>
+              <dd>قائمة منظمة بمقتنيات المكتبة، تُبيّن مكان كل مصدر وبياناته.</dd>
               <dt>قاعدة البيانات</dt>
-              <dd>مجموعة مصادر إلكترونية منظمة، بتُبحث بكلمات مفتاحية أو بحقول متخصصة.</dd>
+              <dd>مجموعة مصادر إلكترونية منظمة، تُبحث بكلمات مفتاحية أو بحقول متخصصة.</dd>
               <dt>المستخلص</dt>
-              <dd>ملخص قصير للبحث في بدايته، بيوضح الهدف والمنهج والنتائج.</dd>
+              <dd>ملخص قصير للبحث في بدايته، يوضح الهدف والمنهج والنتائج.</dd>
             </dl>
             <p class="note">
-              المنصة بتتبع معايير <abbr title="Web Content Accessibility Guidelines">WCAG</abbr> في التصميم،
+              تتبع المنصة معايير <abbr title="Web Content Accessibility Guidelines">WCAG</abbr> في التصميم،
               وتوصيات <abbr title="International Federation of Library Associations and Institutions">IFLA</abbr> في خدمات المكتبات،
               ونظام <abbr title="Digital Object Identifier">DOI</abbr> في تعريف المصادر الرقمية.
             </p>
@@ -766,11 +773,51 @@
   </footer>
 
   <script>
+    // كل تبويب بيفتح صفحته لوحده: يخفي الأقسام التانية ويظهر القسم المطلوب
+    var ROUTES = {
+      home: ['home', 'audiences'],
+      library: ['library'],
+      databases: ['databases'],
+      tools: ['tools', 'map'],
+      student: ['student'],
+      join: ['join'],
+      about: ['about']
+    };
+
+    function showRoute(id) {
+      if (!ROUTES[id]) { id = 'home'; }
+      Object.keys(ROUTES).forEach(function (key) {
+        ROUTES[key].forEach(function (sec) {
+          var el = document.getElementById(sec);
+          if (el) { el.hidden = (key !== id); }
+        });
+      });
+      var links = document.querySelectorAll('.nav a');
+      for (var i = 0; i < links.length; i++) {
+        var target = links[i].getAttribute('href').replace('#', '');
+        if (target === id) {
+          links[i].setAttribute('aria-current', 'page');
+        } else {
+          links[i].removeAttribute('aria-current');
+        }
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function route() {
+      var id = (location.hash || '#home').replace('#', '');
+      showRoute(id);
+    }
+
+    window.addEventListener('hashchange', route);
+    route();
+
     function confirmJoin() {
       var name = document.getElementById('fullname').value;
       var result = document.getElementById('result');
-      result.textContent = name ? 'تم تسجيل البيانات يا ' + name + '، وهيظهر لك رقم العضوية.' : 'اكتب الاسم الأول.';
+      result.textContent = name ? 'تم تسجيل البيانات، وسيظهر لك رقم العضوية.' : 'يرجى كتابة الاسم أولًا.';
     }
   </script>
 </body>
 </html>
+
